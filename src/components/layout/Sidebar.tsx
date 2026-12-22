@@ -88,12 +88,16 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
 
   const [openMenuId, setOpenMenuId] = useState<string | null>(null)
   const sidebarRef = useRef<HTMLDivElement>(null)
+  const mobileSidebarRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
   const location = useLocation()
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (sidebarRef.current && !sidebarRef.current.contains(e.target as Node)) {
+      const target = e.target as Node
+      const insideDesktop = sidebarRef.current?.contains(target) ?? false
+      const insideMobile = mobileSidebarRef.current?.contains(target) ?? false
+      if (!insideDesktop && !insideMobile) {
         setOpenMenuId(null)
       }
     }
@@ -109,7 +113,10 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
   }
 
   const renderNavContent = (expanded: boolean, isMobile = false) => (
-    <div ref={isMobile ? undefined : sidebarRef} className="relative flex h-full flex-col justify-between py-5">
+    <div
+      ref={isMobile ? mobileSidebarRef : sidebarRef}
+      className="relative flex h-full flex-col justify-between py-5"
+    >
       <div>
         {/* Brand Logo + Expand Toggle */}
         <div
@@ -368,7 +375,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   onClick={onCloseMobile}
-                  className="fixed inset-0 z-50 bg-black/55 lg:hidden"
+                  className="fixed inset-0 z-40 bg-black/55 lg:hidden"
                 />
                 <motion.aside
                   initial={{ x: -272 }}
