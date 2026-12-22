@@ -4,6 +4,7 @@ import {
   Bell,
   ChevronDown,
   Clock,
+  LogOut,
   Menu,
   Moon,
   Settings,
@@ -68,13 +69,15 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
   const isSterilizerPage =
     location.pathname === '/monitoring' && searchParams.get('station') === 'sterilizer-station'
   const activeProcessTab = searchParams.get('tab') ?? 'overview'
+  const activeViewTab = searchParams.get('view') ?? 'process'
 
   const alarms = useScadaStore((s) => s.alarms)
   const acknowledgeAlarm = useScadaStore((s) => s.acknowledgeAlarm)
   const theme = useScadaStore((s) => s.theme)
   const toggleTheme = useScadaStore((s) => s.toggleTheme)
+  const currentUser = useScadaStore((s) => s.currentUser)
+  const logout = useScadaStore((s) => s.logout)
 
-  const [activeViewTab, setActiveViewTab] = useState<string>('process')
   const [notifOpen, setNotifOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
 
@@ -148,7 +151,11 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => setActiveViewTab(tab.id)}
+                    onClick={() => {
+                      const next = new URLSearchParams(searchParams)
+                      next.set('view', tab.id)
+                      setSearchParams(next)
+                    }}
                     className={cn(
                       'flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-bold tracking-wide transition-all',
                       isActive
@@ -172,7 +179,7 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#20D6C5]" />
               </span>
               <span className="font-display text-xs font-semibold tracking-wide text-[#F4F7FA]">
-                AETHER SCADA
+                SAMOPI SCADA
               </span>
               <span className="text-[11px] text-[#36D17C]">NOMINAL</span>
             </div>
@@ -298,8 +305,12 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
                 className="absolute right-0 mt-2 w-56 rounded-2xl border border-white/12 bg-[#101A23]/95 p-2 shadow-2xl backdrop-blur-xl"
               >
                 <div className="border-b border-white/10 px-3 py-2">
-                  <p className="text-xs font-semibold text-[#F4F7FA]">Alex Vance</p>
-                  <p className="text-[11px] text-[#7E8C98]">Chief SCADA Architect</p>
+                  <p className="text-xs font-semibold text-[#F4F7FA]">
+                    {currentUser?.name ?? 'Alex Vance'}
+                  </p>
+                  <p className="text-[11px] text-[#7E8C98]">
+                    {currentUser?.role ?? 'Lead Mill Operator'}
+                  </p>
                 </div>
                 <div className="mt-1 flex flex-col gap-1">
                   <button
@@ -311,7 +322,19 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
                     className="flex items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-[#B9C4CE] hover:bg-white/[0.06] hover:text-[#F4F7FA]"
                   >
                     <ShieldCheck className="h-3.5 w-3.5 text-[#20D6C5]" />
-                    Gateway & Security
+                    Gateway &amp; Security
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false)
+                      logout()
+                      navigate('/login')
+                    }}
+                    className="flex items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-[#FF653F] hover:bg-[#FF653F]/10"
+                  >
+                    <LogOut className="h-3.5 w-3.5" />
+                    Sign Out
                   </button>
                 </div>
               </motion.div>

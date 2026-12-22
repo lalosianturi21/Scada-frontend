@@ -5,6 +5,8 @@ import { useSearchParams } from 'react-router-dom'
 import bpvVesselImg from '@/assets/bpv-vessel.webp'
 import sterilizerSingleImg from '@/assets/sterilizer-single.webp'
 import sterilizersImg from '@/assets/sterilizers.webp'
+import { SterilizerSettingsPanel } from '@/components/stations/SterilizerSettingsPanel'
+import { SterilizerTrendCharts } from '@/components/stations/SterilizerTrendCharts'
 import { useScadaStore } from '@/store/useScadaStore'
 import { cn } from '@/utils/cn'
 
@@ -210,6 +212,7 @@ export function SterilizerStationMimic() {
   const [units, setUnits] = useState<SterilizerUnitData[]>(INITIAL_STERILIZERS)
   const [searchParams] = useSearchParams()
   const activeTab = searchParams.get('tab') ?? 'overview'
+  const activeView = searchParams.get('view') ?? 'process'
   const theme = useScadaStore((s) => s.theme)
   const isLight = theme === 'light'
 
@@ -224,6 +227,8 @@ export function SterilizerStationMimic() {
   const [bpvSurplus, setBpvSurplus] = useState<ValveState>('OPEN')
 
   const isBpvTab = activeTab === 'bpv'
+  const isTrendTab = activeTab === 'trend'
+  const isSettingsView = activeView === 'settings'
   const lineMatch = /^line-(\d)$/.exec(activeTab)
   const activeLineNumber = lineMatch ? Number(lineMatch[1]) : null
   const activeLineUnit =
@@ -255,19 +260,29 @@ export function SterilizerStationMimic() {
             Palm Oil Mill · P&amp;ID Live Mimic
           </p>
           <h2 className="font-display text-xl font-semibold text-[#F4F7FA]">
-            {isBpvTab
-              ? 'Back Pressure Vessel (BPV) — Steam Distribution'
-              : activeLineUnit
-                ? `Sterilizer Line ${activeLineUnit.id} — Process Control`
-                : 'Sterilizer Station (4 Vertical Vessels)'}
+            {isSettingsView
+              ? 'Sterilizer Station — Parameter & Safety Settings'
+              : isTrendTab
+                ? 'Sterilizer Station — Cycle Trend Analytics'
+                : isBpvTab
+                  ? 'Back Pressure Vessel (BPV) — Steam Distribution'
+                  : activeLineUnit
+                    ? `Sterilizer Line ${activeLineUnit.id} — Process Control`
+                    : 'Sterilizer Station (4 Vertical Vessels)'}
           </h2>
         </div>
         <div className="flex items-center gap-3 text-[11px] text-[#7E8C98]">
-          <span className="hidden sm:inline">(Click any valve tag to toggle)</span>
+          {!isTrendTab && !isSettingsView && (
+            <span className="hidden sm:inline">(Click any valve tag to toggle)</span>
+          )}
         </div>
       </div>
 
-      {isBpvTab ? (
+      {isSettingsView ? (
+        <SterilizerSettingsPanel />
+      ) : isTrendTab ? (
+        <SterilizerTrendCharts />
+      ) : isBpvTab ? (
         /* Back Pressure Vessel (BPV) Mimic */
         <div
           className={cn(

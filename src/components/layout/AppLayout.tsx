@@ -26,7 +26,7 @@ export function AppLayout() {
 
   return (
     <div className="scada-ambient-bg min-h-screen w-full p-1.5 sm:p-2.5">
-      <div className="glass-shell flex min-h-[calc(100vh-0.75rem)] w-full overflow-hidden rounded-[22px] sm:min-h-[calc(100vh-1.25rem)] lg:rounded-[28px]">
+      <div className="glass-shell flex min-h-[calc(100vh-0.75rem)] w-full overflow-hidden rounded-[22px] sm:h-[calc(100vh-1.25rem)] lg:rounded-[28px]">
         <Sidebar mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
 
         <div className="flex min-w-0 flex-1 flex-col">

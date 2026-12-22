@@ -154,7 +154,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                 animate={{ opacity: 1, x: 0 }}
                 className="font-display text-sm font-semibold tracking-wider text-[#F4F7FA]"
               >
-                AETHER<span className="text-[#20D6C5]">.IO</span>
+                SAMOPI<span className="text-[#20D6C5]">.IO</span>
               </motion.span>
             )}
           </div>

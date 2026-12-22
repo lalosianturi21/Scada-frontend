@@ -14,7 +14,30 @@ import type {
   TimeRange,
 } from '@/types/scada'
 
+export interface ScadaUser {
+  name: string
+  email: string
+  role: string
+  initials: string
+}
+
+export const DEMO_ACCOUNT = {
+  email: 'operator@samopi.io',
+  password: 'samopi2026',
+  user: {
+    name: 'Alex Vance',
+    email: 'operator@samopi.io',
+    role: 'Lead Mill Operator',
+    initials: 'AV',
+  } satisfies ScadaUser,
+}
+
 interface ScadaState {
+  isAuthenticated: boolean
+  currentUser: ScadaUser | null
+  login: (email: string, password: string) => boolean
+  logout: () => void
+
   facilities: Facility[]
   activeFacilityId: string
   equipment: EquipmentUnit[]
@@ -58,8 +81,30 @@ interface ScadaState {
 
 const snapshot = scadaService.getInitialSnapshot()
 const facilities = scadaService.getFacilities()
+const initialAuth =
+  typeof window !== 'undefined' && window.localStorage.getItem('samopi_auth') === 'true'
 
 export const useScadaStore = create<ScadaState>((set) => ({
+  isAuthenticated: initialAuth,
+  currentUser: initialAuth ? DEMO_ACCOUNT.user : null,
+  login: (email, password) => {
+    const valid =
+      email.trim().toLowerCase() === DEMO_ACCOUNT.email && password === DEMO_ACCOUNT.password
+    if (valid) {
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem('samopi_auth', 'true')
+      }
+      set({ isAuthenticated: true, currentUser: DEMO_ACCOUNT.user })
+    }
+    return valid
+  },
+  logout: () => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.removeItem('samopi_auth')
+    }
+    set({ isAuthenticated: false, currentUser: null })
+  },
+
   facilities,
   activeFacilityId: facilities[0].id,
   equipment: snapshot.equipment,

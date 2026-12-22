@@ -9,6 +9,11 @@ export function MonitoringPage() {
   const sensors = useScadaStore((s) => s.sensors)
   const [searchParams] = useSearchParams()
   const stationId = searchParams.get('station')
+  const tabParam = searchParams.get('tab') ?? 'overview'
+  const viewParam = searchParams.get('view') ?? 'process'
+
+  const isSterilizer = stationId === 'sterilizer-station'
+  const showTelemetryBelow = !isSterilizer || (tabParam === 'trend' && viewParam !== 'settings')
 
   return (
     <motion.div
@@ -17,22 +22,26 @@ export function MonitoringPage() {
       transition={{ duration: 0.25 }}
       className="flex flex-col gap-5"
     >
-      {stationId === 'sterilizer-station' && <SterilizerStationMimic />}
+      {isSterilizer && <SterilizerStationMimic />}
 
-      <div className="glass-panel rounded-[26px] p-5 md:p-6">
-        <TelemetryCharts />
-      </div>
+      {showTelemetryBelow && (
+        <>
+          <div className="glass-panel rounded-[26px] p-5 md:p-6">
+            <TelemetryCharts />
+          </div>
 
-      <div className="glass-panel rounded-[26px] p-5 md:p-6">
-        <h3 className="mb-4 font-display text-base font-semibold text-[#F4F7FA]">
-          Live Field Sensors
-        </h3>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {sensors.map((sensor, idx) => (
-            <SensorCard key={sensor.id} sensor={sensor} index={idx} />
-          ))}
-        </div>
-      </div>
+          <div className="glass-panel rounded-[26px] p-5 md:p-6">
+            <h3 className="mb-4 font-display text-base font-semibold text-[#F4F7FA]">
+              Live Field Sensors
+            </h3>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {sensors.map((sensor, idx) => (
+                <SensorCard key={sensor.id} sensor={sensor} index={idx} />
+              ))}
+            </div>
+          </div>
+        </>
+      )}
     </motion.div>
   )
 }

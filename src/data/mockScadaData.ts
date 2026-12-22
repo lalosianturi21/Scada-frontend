@@ -476,7 +476,7 @@ export const INITIAL_GATEWAYS: GatewayConfig[] = [
   {
     id: 'gw-mqtt',
     protocol: 'MQTT',
-    endpoint: 'wss://broker.aether-scada.io:8883/telemetry',
+    endpoint: 'wss://broker.samopi-scada.io:8883/telemetry',
     status: 'connected',
     latencyMs: 22,
     enabled: true,
@@ -484,7 +484,7 @@ export const INITIAL_GATEWAYS: GatewayConfig[] = [
   {
     id: 'gw-ws',
     protocol: 'WebSocket',
-    endpoint: 'wss://stream.aether-scada.io/v2/events',
+    endpoint: 'wss://stream.samopi-scada.io/v2/events',
     status: 'connected',
     latencyMs: 18,
     enabled: true,
@@ -492,7 +492,7 @@ export const INITIAL_GATEWAYS: GatewayConfig[] = [
   {
     id: 'gw-rest',
     protocol: 'REST API',
-    endpoint: 'https://api.aether-scada.io/v1/historian',
+    endpoint: 'https://api.samopi-scada.io/v1/historian',
     status: 'standby',
     latencyMs: 45,
     enabled: true,
