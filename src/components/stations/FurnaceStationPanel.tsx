@@ -176,7 +176,7 @@ export function FurnaceStationPanel() {
 
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={FURNACE_TREND}>
+              <AreaChart data={FURNACE_TREND} margin={{ top: 6, right: 6, left: -6, bottom: 0 }}>
                 <defs>
                   <linearGradient id="furnaceTempArea" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#FF653F" stopOpacity={0.35} />
@@ -184,8 +184,8 @@ export function FurnaceStationPanel() {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
-                <XAxis dataKey="time" stroke={axisStroke} fontSize={11} tickLine={false} />
-                <YAxis domain={[1050, 1250]} stroke={axisStroke} fontSize={11} tickLine={false} />
+                <XAxis dataKey="time" stroke={axisStroke} fontSize={10} tickLine={false} />
+                <YAxis width={42} domain={[1050, 1250]} stroke={axisStroke} fontSize={10} tickLine={false} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Area
                   type="monotone"

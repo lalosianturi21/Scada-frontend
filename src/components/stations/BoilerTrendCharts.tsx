@@ -98,14 +98,14 @@ export function BoilerTrendCharts() {
               </h3>
               <p className="text-[11px] text-[#7E8C98]">Target Setpoint: 22.0 Bar</p>
             </div>
-            <span className="rounded-full border border-[#20D6C5]/30 bg-[#20D6C5]/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#20D6C5]">
+            <span className="shrink-0 whitespace-nowrap rounded-full border border-[#20D6C5]/30 bg-[#20D6C5]/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#20D6C5]">
               22.1 Bar
             </span>
           </div>
 
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={BOILER_TREND_DATA}>
+              <AreaChart data={BOILER_TREND_DATA} margin={{ top: 6, right: 6, left: -10, bottom: 0 }}>
                 <defs>
                   <linearGradient id="drumGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#20D6C5" stopOpacity={0.32} />
@@ -118,7 +118,7 @@ export function BoilerTrendCharts() {
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
                 <XAxis dataKey="time" stroke={axisStroke} fontSize={11} tickLine={false} axisLine={false} />
-                <YAxis stroke={axisStroke} fontSize={11} tickLine={false} axisLine={false} domain={[18.5, 23.5]} />
+                <YAxis width={38} stroke={axisStroke} fontSize={10} tickLine={false} axisLine={false} domain={[18.5, 23.5]} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend wrapperStyle={{ fontSize: '11px' }} />
                 <ReferenceLine y={22.0} stroke="#20D6C5" strokeDasharray="4 4" strokeOpacity={0.5} />
@@ -161,14 +161,14 @@ export function BoilerTrendCharts() {
               </h3>
               <p className="text-[11px] text-[#7E8C98]">Safe Upper Limit: 1,220 °C</p>
             </div>
-            <span className="rounded-full border border-[#FF653F]/30 bg-[#FF653F]/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#FF653F]">
+            <span className="shrink-0 whitespace-nowrap rounded-full border border-[#FF653F]/30 bg-[#FF653F]/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#FF653F]">
               1,174.3 °C
             </span>
           </div>
 
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={BOILER_TREND_DATA}>
+              <AreaChart data={BOILER_TREND_DATA} margin={{ top: 6, right: 6, left: -6, bottom: 0 }}>
                 <defs>
                   <linearGradient id="boilerFurnaceGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#FF653F" stopOpacity={0.38} />
@@ -177,7 +177,7 @@ export function BoilerTrendCharts() {
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
                 <XAxis dataKey="time" stroke={axisStroke} fontSize={11} tickLine={false} axisLine={false} />
-                <YAxis stroke={axisStroke} fontSize={11} tickLine={false} axisLine={false} domain={[1050, 1240]} />
+                <YAxis width={42} stroke={axisStroke} fontSize={10} tickLine={false} axisLine={false} domain={[1050, 1240]} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <ReferenceLine y={1220} stroke="#FF653F" strokeDasharray="4 4" strokeOpacity={0.5} />
                 <Area
@@ -209,14 +209,14 @@ export function BoilerTrendCharts() {
               </h3>
               <p className="text-[11px] text-[#7E8C98]">Level Setpoint: 50.0%</p>
             </div>
-            <span className="rounded-full border border-[#36D17C]/30 bg-[#36D17C]/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#36D17C]">
+            <span className="shrink-0 whitespace-nowrap rounded-full border border-[#36D17C]/30 bg-[#36D17C]/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#36D17C]">
               52.7%
             </span>
           </div>
 
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={BOILER_TREND_DATA}>
+              <AreaChart data={BOILER_TREND_DATA} margin={{ top: 6, right: 6, left: -12, bottom: 0 }}>
                 <defs>
                   <linearGradient id="waterLvlGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#20D6C5" stopOpacity={0.3} />
@@ -225,7 +225,7 @@ export function BoilerTrendCharts() {
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
                 <XAxis dataKey="time" stroke={axisStroke} fontSize={11} tickLine={false} axisLine={false} />
-                <YAxis stroke={axisStroke} fontSize={11} tickLine={false} axisLine={false} domain={[20, 60]} />
+                <YAxis width={34} stroke={axisStroke} fontSize={10} tickLine={false} axisLine={false} domain={[20, 60]} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend wrapperStyle={{ fontSize: '11px' }} />
                 <ReferenceLine y={50} stroke="#36D17C" strokeDasharray="4 4" strokeOpacity={0.5} />
@@ -278,14 +278,14 @@ export function BoilerTrendCharts() {
               </h3>
               <p className="text-[11px] text-[#7E8C98]">Thermal Transfer &amp; Draft Stability</p>
             </div>
-            <span className="rounded-full border border-[#36D17C]/30 bg-[#36D17C]/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#36D17C]">
+            <span className="shrink-0 whitespace-nowrap rounded-full border border-[#36D17C]/30 bg-[#36D17C]/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#36D17C]">
               98.4%
             </span>
           </div>
 
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={BOILER_TREND_DATA}>
+              <BarChart data={BOILER_TREND_DATA} margin={{ top: 6, right: 6, left: -12, bottom: 0 }}>
                 <defs>
                   <linearGradient id="effBarGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#20D6C5" stopOpacity={0.95} />
@@ -294,7 +294,7 @@ export function BoilerTrendCharts() {
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
                 <XAxis dataKey="time" stroke={axisStroke} fontSize={11} tickLine={false} axisLine={false} />
-                <YAxis stroke={axisStroke} fontSize={11} tickLine={false} axisLine={false} domain={[94, 100]} />
+                <YAxis width={34} stroke={axisStroke} fontSize={10} tickLine={false} axisLine={false} domain={[94, 100]} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Bar
                   dataKey="efficiency"

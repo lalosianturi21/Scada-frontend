@@ -99,10 +99,10 @@ export function SterilizerTrendCharts() {
           </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={STERILIZER_TREND_DATA}>
+              <LineChart data={STERILIZER_TREND_DATA} margin={{ top: 6, right: 6, left: -12, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
-                <XAxis dataKey="time" stroke={axisStroke} fontSize={11} tickLine={false} />
-                <YAxis stroke={axisStroke} fontSize={11} tickLine={false} domain={[0, 3.5]} />
+                <XAxis dataKey="time" stroke={axisStroke} fontSize={10} tickLine={false} />
+                <YAxis width={34} stroke={axisStroke} fontSize={10} tickLine={false} domain={[0, 3.5]} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend wrapperStyle={{ fontSize: '11px' }} />
                 <Line
@@ -168,10 +168,10 @@ export function SterilizerTrendCharts() {
           </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={STERILIZER_TREND_DATA}>
+              <LineChart data={STERILIZER_TREND_DATA} margin={{ top: 6, right: 6, left: -10, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
-                <XAxis dataKey="time" stroke={axisStroke} fontSize={11} tickLine={false} />
-                <YAxis stroke={axisStroke} fontSize={11} tickLine={false} domain={[60, 150]} />
+                <XAxis dataKey="time" stroke={axisStroke} fontSize={10} tickLine={false} />
+                <YAxis width={36} stroke={axisStroke} fontSize={10} tickLine={false} domain={[60, 150]} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend wrapperStyle={{ fontSize: '11px' }} />
                 <Line
@@ -238,7 +238,7 @@ export function SterilizerTrendCharts() {
         </div>
         <div className="h-48 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={STERILIZER_TREND_DATA}>
+            <AreaChart data={STERILIZER_TREND_DATA} margin={{ top: 6, right: 6, left: -10, bottom: 0 }}>
               <defs>
                 <linearGradient id="bpvArea" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#20D6C5" stopOpacity={0.35} />
@@ -246,8 +246,8 @@ export function SterilizerTrendCharts() {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
-              <XAxis dataKey="time" stroke={axisStroke} fontSize={11} tickLine={false} />
-              <YAxis stroke={axisStroke} fontSize={11} tickLine={false} domain={[2.8, 3.2]} />
+              <XAxis dataKey="time" stroke={axisStroke} fontSize={10} tickLine={false} />
+              <YAxis width={36} stroke={axisStroke} fontSize={10} tickLine={false} domain={[2.8, 3.2]} />
               <Tooltip contentStyle={tooltipStyle} />
               <Area
                 type="monotone"

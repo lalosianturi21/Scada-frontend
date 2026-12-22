@@ -78,7 +78,7 @@ export function TelemetryCharts({ compact = false }: { compact?: boolean }) {
           </div>
           <div className="h-52 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={telemetry}>
+              <AreaChart data={telemetry} margin={{ top: 6, right: 6, left: -12, bottom: 0 }}>
                 <defs>
                   <linearGradient id="tempArea" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#20D6C5" stopOpacity={0.35} />
@@ -87,7 +87,7 @@ export function TelemetryCharts({ compact = false }: { compact?: boolean }) {
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
                 <XAxis dataKey="time" stroke={axisStroke} fontSize={11} tickLine={false} />
-                <YAxis stroke={axisStroke} fontSize={11} tickLine={false} />
+                <YAxis width={34} stroke={axisStroke} fontSize={10} tickLine={false} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Area
                   type="monotone"
@@ -114,10 +114,10 @@ export function TelemetryCharts({ compact = false }: { compact?: boolean }) {
           </div>
           <div className="h-52 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={telemetry}>
+              <LineChart data={telemetry} margin={{ top: 6, right: 6, left: -12, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
                 <XAxis dataKey="time" stroke={axisStroke} fontSize={11} tickLine={false} />
-                <YAxis stroke={axisStroke} fontSize={11} tickLine={false} />
+                <YAxis width={34} stroke={axisStroke} fontSize={10} tickLine={false} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Line
                   type="monotone"
@@ -146,10 +146,10 @@ export function TelemetryCharts({ compact = false }: { compact?: boolean }) {
               </div>
               <div className="h-52 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={telemetry}>
+                  <BarChart data={telemetry} margin={{ top: 6, right: 6, left: -12, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
                     <XAxis dataKey="time" stroke={axisStroke} fontSize={11} tickLine={false} />
-                    <YAxis stroke={axisStroke} fontSize={11} tickLine={false} />
+                    <YAxis width={34} stroke={axisStroke} fontSize={10} tickLine={false} />
                     <Tooltip contentStyle={tooltipStyle} />
                     <Bar dataKey="flowRate" fill="#20D6C5" radius={[6, 6, 0, 0]} isAnimationActive={false} />
                   </BarChart>
@@ -169,7 +169,7 @@ export function TelemetryCharts({ compact = false }: { compact?: boolean }) {
               </div>
               <div className="h-52 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={telemetry}>
+                  <AreaChart data={telemetry} margin={{ top: 6, right: 6, left: -12, bottom: 0 }}>
                     <defs>
                       <linearGradient id="perfArea" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#36D17C" stopOpacity={0.35} />
@@ -178,7 +178,7 @@ export function TelemetryCharts({ compact = false }: { compact?: boolean }) {
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
                     <XAxis dataKey="time" stroke={axisStroke} fontSize={11} tickLine={false} />
-                    <YAxis domain={[60, 100]} stroke={axisStroke} fontSize={11} tickLine={false} />
+                    <YAxis width={34} domain={[60, 100]} stroke={axisStroke} fontSize={10} tickLine={false} />
                     <Tooltip contentStyle={tooltipStyle} />
                     <Area
                       type="monotone"
