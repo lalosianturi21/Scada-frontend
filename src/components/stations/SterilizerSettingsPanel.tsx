@@ -1,15 +1,5 @@
 import { useState } from 'react'
-import {
-  Activity,
-  BellRing,
-  Check,
-  Gauge,
-  MoreHorizontal,
-  RotateCcw,
-  ShieldAlert,
-  SlidersHorizontal,
-  Timer,
-} from 'lucide-react'
+import { Activity, Check, Gauge, RotateCcw, ShieldAlert, Timer } from 'lucide-react'
 import { useScadaStore } from '@/store/useScadaStore'
 import { cn } from '@/utils/cn'
 
@@ -58,22 +48,30 @@ export function SterilizerSettingsPanel() {
 
   const [savedToast, setSavedToast] = useState(false)
 
-  const baseCardLayout =
-    'relative overflow-hidden rounded-[22px] border p-4 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.4)] transition-all duration-300 xl:p-5'
+  const cardClass = 'glass-card rounded-[22px] p-5'
 
-  const tileClass = cn(
-    'flex items-center justify-between rounded-xl border px-3 py-2',
-    isLight ? 'border-slate-200/80 bg-white/75' : 'border-white/[0.08] bg-white/[0.03]'
+  const iconBoxClass = cn(
+    'flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border',
+    isLight ? 'border-slate-200 bg-white/80' : 'border-white/[0.08] bg-white/[0.04]'
+  )
+
+  const rowClass = cn(
+    'flex items-center justify-between gap-3 py-2.5',
+    isLight ? 'border-slate-200/70' : 'border-white/[0.06]'
   )
 
   const inputClass = cn(
-    'w-16 rounded-lg border px-2 py-1 text-center font-display text-xs font-bold focus:border-[#20D6C5] focus:outline-none',
+    'w-16 rounded-lg border px-2 py-1 text-right font-mono text-xs font-semibold tabular-nums focus:border-[#20D6C5] focus:outline-none',
     isLight
-      ? 'border-slate-200 bg-white text-[#0284C7]'
-      : 'border-white/12 bg-[#0B1118]/70 text-[#20D6C5]'
+      ? 'border-slate-200 bg-white text-slate-900'
+      : 'border-white/10 bg-black/25 text-[#F4F7FA]'
   )
 
-  const labelClass = cn('text-[10.5px] font-semibold', isLight ? 'text-slate-800' : 'text-[#E2E8F0]')
+  const labelClass = cn('text-xs font-medium', isLight ? 'text-slate-700' : 'text-[#B9C4CE]')
+  const titleClass = cn(
+    'font-display text-sm font-semibold',
+    isLight ? 'text-slate-900' : 'text-[#F4F7FA]'
+  )
 
   const handleSave = () => {
     setSavedToast(true)
@@ -112,175 +110,114 @@ export function SterilizerSettingsPanel() {
   return (
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {/* Card 1: Cycle & Recipe Parameters (Cyan) */}
-        <div className={cn('card-glow-cyan', baseCardLayout)}>
-          <div className="mb-4 flex items-center justify-between gap-2.5">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#20D6C5]/30 bg-[#20D6C5]/12 text-[#20D6C5]">
-                <Timer className="h-4 w-4" />
-              </div>
-              <div>
-                <h3
-                  className={cn(
-                    'font-display text-sm font-semibold',
-                    isLight ? 'text-slate-900' : 'text-[#F4F7FA]'
-                  )}
-                >
-                  Sterilization Cycle &amp; Recipe
-                </h3>
-                <p className="text-[10px] text-[#7E8C98]">
-                  3-Peak Pressure Targets, Deaeration &amp; Holding Duration
-                </p>
-              </div>
+        {/* Card 1: Cycle & Recipe Parameters */}
+        <div className={cardClass}>
+          <div className="mb-4 flex items-center gap-3">
+            <div className={iconBoxClass}>
+              <Timer className="h-4 w-4 text-[#20D6C5]" />
             </div>
-            <span
-              className={cn(
-                'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border',
-                isLight
-                  ? 'border-slate-200 bg-white/80 text-slate-600'
-                  : 'border-white/10 bg-white/[0.06] text-[#B9C4CE]'
-              )}
-            >
-              <MoreHorizontal className="h-3.5 w-3.5" />
-            </span>
+            <h3 className={titleClass}>Sterilization Cycle &amp; Recipe</h3>
           </div>
 
-          <div className="mb-3">
-            <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#7E8C98]">
-              Active Recipe Profile
-            </p>
-            <div
-              className={cn(
-                'grid grid-cols-3 gap-1.5 rounded-xl border p-1',
-                isLight ? 'border-slate-200 bg-slate-100/80' : 'border-white/10 bg-white/[0.03]'
-              )}
-            >
-              {(['UNFRESH', 'FRESH', 'HIGH MOISTURE'] as const).map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  onClick={() => setRecipe(r)}
-                  className={cn(
-                    'rounded-lg py-1.5 text-[10px] font-bold tracking-wide transition-colors',
-                    recipe === r
-                      ? 'bg-[#20D6C5] text-[#0B1118]'
-                      : isLight
-                        ? 'text-slate-600 hover:text-slate-900'
-                        : 'text-[#89949E] hover:text-[#F4F7FA]'
-                  )}
-                >
-                  {r}
-                </button>
-              ))}
-            </div>
+          <div
+            className={cn(
+              'mb-3 grid grid-cols-3 gap-1 rounded-full border p-1',
+              isLight ? 'border-slate-200 bg-slate-100/80' : 'border-white/[0.08] bg-black/25'
+            )}
+          >
+            {(['UNFRESH', 'FRESH', 'HIGH MOISTURE'] as const).map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => setRecipe(r)}
+                className={cn(
+                  'rounded-full py-1.5 text-[10px] font-semibold tracking-wide transition-colors',
+                  recipe === r
+                    ? 'bg-[#F4F7FA] text-[#0B1118]'
+                    : isLight
+                      ? 'text-slate-600 hover:text-slate-900'
+                      : 'text-[#89949E] hover:text-[#F4F7FA]'
+                )}
+              >
+                {r}
+              </button>
+            ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className={cn('divide-y', isLight ? 'divide-slate-200/70' : 'divide-white/[0.06]')}>
             {[
-              { label: 'PEAK 1 TARGET', value: peak1Bar, onChange: setPeak1Bar, unit: 'Bar' },
-              { label: 'PEAK 2 TARGET', value: peak2Bar, onChange: setPeak2Bar, unit: 'Bar' },
-              { label: 'PEAK 3 TARGET', value: peak3Bar, onChange: setPeak3Bar, unit: 'Bar' },
-              { label: 'HOLDING TIME', value: holdMinutes, onChange: setHoldMinutes, unit: 'min' },
-              { label: 'DEAERATION TIME', value: deaerationMin, onChange: setDeaerationMin, unit: 'min' },
-              { label: 'EXHAUST BLOWDOWN', value: exhaustMin, onChange: setExhaustMin, unit: 'min' },
+              { label: 'Peak 1 Target', value: peak1Bar, onChange: setPeak1Bar, unit: 'Bar' },
+              { label: 'Peak 2 Target', value: peak2Bar, onChange: setPeak2Bar, unit: 'Bar' },
+              { label: 'Peak 3 Target', value: peak3Bar, onChange: setPeak3Bar, unit: 'Bar' },
+              { label: 'Holding Time', value: holdMinutes, onChange: setHoldMinutes, unit: 'min' },
+              { label: 'Deaeration Time', value: deaerationMin, onChange: setDeaerationMin, unit: 'min' },
+              { label: 'Exhaust Blowdown', value: exhaustMin, onChange: setExhaustMin, unit: 'min' },
             ].map((row) => (
-              <div key={row.label} className={tileClass}>
+              <div key={row.label} className={rowClass}>
                 <span className={labelClass}>{row.label}</span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <input
                     type="text"
                     value={row.value}
                     onChange={(e) => row.onChange(e.target.value)}
                     className={inputClass}
                   />
-                  <span className="w-6 text-[10px] text-[#7E8C98]">{row.unit}</span>
+                  <span className="w-6 text-[11px] text-[#7E8C98]">{row.unit}</span>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Card 2: Safety Interlocks & BPV Thresholds (Critical Red) */}
-        <div className={cn('card-glow-critical', baseCardLayout)}>
-          <div className="mb-4 flex items-center justify-between gap-2.5">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#FF653F]/30 bg-[#FF653F]/12 text-[#FF653F]">
-                <ShieldAlert className="h-4 w-4" />
-              </div>
-              <div>
-                <h3
-                  className={cn(
-                    'font-display text-sm font-semibold',
-                    isLight ? 'text-slate-900' : 'text-[#F4F7FA]'
-                  )}
-                >
-                  Safety Interlocks &amp; Trip Limits
-                </h3>
-                <p className="text-[10px] text-[#7E8C98]">
-                  Overpressure Protection, Door Guards &amp; BPV Thresholds
-                </p>
-              </div>
+        {/* Card 2: Safety Interlocks & Trip Limits */}
+        <div className={cardClass}>
+          <div className="mb-4 flex items-center gap-3">
+            <div className={iconBoxClass}>
+              <ShieldAlert className="h-4 w-4 text-[#FF653F]" />
             </div>
-            <span
-              className={cn(
-                'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border',
-                isLight
-                  ? 'border-slate-200 bg-white/80 text-slate-600'
-                  : 'border-white/10 bg-white/[0.06] text-[#B9C4CE]'
-              )}
-            >
-              <MoreHorizontal className="h-3.5 w-3.5" />
-            </span>
+            <h3 className={titleClass}>Safety Interlocks &amp; Trip Limits</h3>
           </div>
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className={cn('divide-y', isLight ? 'divide-slate-200/70' : 'divide-white/[0.06]')}>
             {[
-              { label: 'MAX TRIP PRESS', value: maxPressureTrip, onChange: setMaxPressureTrip, unit: 'Bar' },
-              { label: 'MAX TEMP ALARM', value: maxTempAlarm, onChange: setMaxTempAlarm, unit: '°C' },
-              { label: 'DOOR SAFE MAX', value: doorSealMin, onChange: setDoorSealMin, unit: 'Bar' },
-              { label: 'LOW STEAM ALARM', value: lowSteamAlarm, onChange: setLowSteamAlarm, unit: 'Bar' },
+              { label: 'Max Trip Pressure', value: maxPressureTrip, onChange: setMaxPressureTrip, unit: 'Bar' },
+              { label: 'Max Temperature Alarm', value: maxTempAlarm, onChange: setMaxTempAlarm, unit: '°C' },
+              { label: 'Door Safe Pressure Max', value: doorSealMin, onChange: setDoorSealMin, unit: 'Bar' },
+              { label: 'Low Steam Supply Alarm', value: lowSteamAlarm, onChange: setLowSteamAlarm, unit: 'Bar' },
             ].map((row) => (
-              <div key={row.label} className={tileClass}>
+              <div key={row.label} className={rowClass}>
                 <span className={labelClass}>{row.label}</span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <input
                     type="text"
                     value={row.value}
                     onChange={(e) => row.onChange(e.target.value)}
                     className={inputClass}
                   />
-                  <span className="w-6 text-[10px] text-[#7E8C98]">{row.unit}</span>
+                  <span className="w-6 text-[11px] text-[#7E8C98]">{row.unit}</span>
                 </div>
               </div>
             ))}
-          </div>
 
-          <div className="mt-2.5 flex flex-col gap-2">
             {[
               {
                 label: 'Door Pressure Interlock Guard',
-                desc: 'Block Inlet/Outlet door open when vessel pressure > safe limit',
                 enabled: doorInterlock,
                 onToggle: () => setDoorInterlock((v) => !v),
               },
               {
                 label: 'Auto Condensate Drain Purge',
-                desc: 'Automatically open condensate valve during pre-heating step',
                 enabled: autoPurge,
                 onToggle: () => setAutoPurge((v) => !v),
               },
               {
                 label: 'Emergency Exhaust Auto-Open',
-                desc: 'Force exhaust valve open when pressure exceeds MAX TRIP',
                 enabled: emergencyExhaust,
                 onToggle: () => setEmergencyExhaust((v) => !v),
               },
             ].map((item) => (
-              <div key={item.label} className={tileClass}>
-                <div>
-                  <p className={labelClass}>{item.label}</p>
-                  <p className="text-[9.5px] text-[#7E8C98]">{item.desc}</p>
-                </div>
+              <div key={item.label} className={rowClass}>
+                <span className={labelClass}>{item.label}</span>
                 <button
                   type="button"
                   onClick={item.onToggle}
@@ -301,164 +238,101 @@ export function SterilizerSettingsPanel() {
           </div>
         </div>
 
-        {/* Card 3: Modulate Valve & PID Tuning (Warning Amber) */}
-        <div className={cn('card-glow-warning', baseCardLayout)}>
-          <div className="mb-4 flex items-center justify-between gap-2.5">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#FFAD32]/30 bg-[#FFAD32]/12 text-[#FFAD32]">
-                <Gauge className="h-4 w-4" />
-              </div>
-              <div>
-                <h3
-                  className={cn(
-                    'font-display text-sm font-semibold',
-                    isLight ? 'text-slate-900' : 'text-[#F4F7FA]'
-                  )}
-                >
-                  Modulate Valve &amp; PID Loop Tuning
-                </h3>
-                <p className="text-[10px] text-[#7E8C98]">
-                  BPV Header Control, Gain Constants &amp; Valve Deadband
-                </p>
-              </div>
+        {/* Card 3: Modulate Valve & PID Loop Tuning */}
+        <div className={cardClass}>
+          <div className="mb-4 flex items-center gap-3">
+            <div className={iconBoxClass}>
+              <Gauge className="h-4 w-4 text-[#FFAD32]" />
             </div>
-            <span
-              className={cn(
-                'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border',
-                isLight
-                  ? 'border-slate-200 bg-white/80 text-slate-600'
-                  : 'border-white/10 bg-white/[0.06] text-[#B9C4CE]'
-              )}
-            >
-              <MoreHorizontal className="h-3.5 w-3.5" />
-            </span>
+            <h3 className={titleClass}>Modulate Valve &amp; PID Tuning</h3>
           </div>
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className={cn('divide-y', isLight ? 'divide-slate-200/70' : 'divide-white/[0.06]')}>
             {[
-              { label: 'BPV TARGET PRESS', value: bpvTarget, onChange: setBpvTarget, unit: 'Bar' },
-              { label: 'MODULATE MIN', value: modMin, onChange: setModMin, unit: '%' },
-              { label: 'MODULATE MAX', value: modMax, onChange: setModMax, unit: '%' },
-              { label: 'PID GAIN (Kp)', value: pidP, onChange: setPidP, unit: 'x' },
-              { label: 'INTEGRAL (Ti)', value: pidI, onChange: setPidI, unit: 's' },
-              { label: 'DERIVATIVE (Td)', value: pidD, onChange: setPidD, unit: 's' },
-              { label: 'MAKE-UP DEADBAND', value: makeUpDeadband, onChange: setMakeUpDeadband, unit: 'Bar' },
-              { label: 'BLOW-OFF HYSTERESIS', value: blowOffHyst, onChange: setBlowOffHyst, unit: 'Bar' },
+              { label: 'BPV Target Pressure', value: bpvTarget, onChange: setBpvTarget, unit: 'Bar' },
+              { label: 'Modulate Min Opening', value: modMin, onChange: setModMin, unit: '%' },
+              { label: 'Modulate Max Opening', value: modMax, onChange: setModMax, unit: '%' },
+              { label: 'Proportional Gain (Kp)', value: pidP, onChange: setPidP, unit: 'x' },
+              { label: 'Integral Time (Ti)', value: pidI, onChange: setPidI, unit: 's' },
+              { label: 'Derivative Time (Td)', value: pidD, onChange: setPidD, unit: 's' },
+              { label: 'Make-Up Deadband', value: makeUpDeadband, onChange: setMakeUpDeadband, unit: 'Bar' },
+              { label: 'Blow-Off Hysteresis', value: blowOffHyst, onChange: setBlowOffHyst, unit: 'Bar' },
             ].map((row) => (
-              <div key={row.label} className={tileClass}>
+              <div key={row.label} className={rowClass}>
                 <span className={labelClass}>{row.label}</span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <input
                     type="text"
                     value={row.value}
                     onChange={(e) => row.onChange(e.target.value)}
                     className={inputClass}
                   />
-                  <span className="w-6 text-[10px] text-[#7E8C98]">{row.unit}</span>
+                  <span className="w-6 text-[11px] text-[#7E8C98]">{row.unit}</span>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Card 4: Unit Activation, Sequencing & Historian (Normal Green) */}
-        <div className={cn('card-glow-normal', baseCardLayout)}>
-          <div className="mb-4 flex items-center justify-between gap-2.5">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#36D17C]/30 bg-[#36D17C]/12 text-[#36D17C]">
-                <Activity className="h-4 w-4" />
-              </div>
-              <div>
-                <h3
-                  className={cn(
-                    'font-display text-sm font-semibold',
-                    isLight ? 'text-slate-900' : 'text-[#F4F7FA]'
-                  )}
-                >
-                  Vessel Enablement &amp; Telemetry Logging
-                </h3>
-                <p className="text-[10px] text-[#7E8C98]">
-                  Active Vessel Selection, Sequencing Mode &amp; Alert Dispatch
-                </p>
-              </div>
+        {/* Card 4: Vessel Enablement & Telemetry Logging */}
+        <div className={cardClass}>
+          <div className="mb-4 flex items-center gap-3">
+            <div className={iconBoxClass}>
+              <Activity className="h-4 w-4 text-[#36D17C]" />
             </div>
-            <span
-              className={cn(
-                'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border',
-                isLight
-                  ? 'border-slate-200 bg-white/80 text-slate-600'
-                  : 'border-white/10 bg-white/[0.06] text-[#B9C4CE]'
-              )}
-            >
-              <MoreHorizontal className="h-3.5 w-3.5" />
-            </span>
+            <h3 className={titleClass}>Vessel Enablement &amp; Logging</h3>
           </div>
 
-          {/* Vessel Enable Grid */}
-          <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#7E8C98]">
-            Sterilizer Units in Auto Sequence
-          </p>
-          <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="mb-3 grid grid-cols-4 gap-2">
             {[1, 2, 3, 4].map((num) => {
               const active = unitEnabled[num]
               return (
                 <button
                   key={num}
                   type="button"
-                  onClick={() =>
-                    setUnitEnabled((prev) => ({ ...prev, [num]: !prev[num] }))
-                  }
+                  onClick={() => setUnitEnabled((prev) => ({ ...prev, [num]: !prev[num] }))}
                   className={cn(
-                    'rounded-xl border px-2.5 py-2 text-center transition-all',
+                    'rounded-xl border py-2 text-center transition-colors',
                     active
-                      ? 'border-[#20D6C5]/50 bg-[#20D6C5]/15 text-[#20D6C5]'
+                      ? 'border-[#36D17C]/40 bg-[#36D17C]/12 text-[#36D17C]'
                       : isLight
                         ? 'border-slate-200 bg-slate-100 text-slate-500'
-                        : 'border-white/10 bg-white/[0.03] text-[#7E8C98]'
+                        : 'border-white/[0.08] bg-white/[0.03] text-[#7E8C98]'
                   )}
                 >
-                  <p className="font-display text-[11px] font-bold">ST {num}</p>
-                  <p className="text-[9px] font-semibold uppercase">
-                    {active ? 'Enabled' : 'Bypass'}
-                  </p>
+                  <p className="font-display text-xs font-semibold">ST {num}</p>
+                  <p className="text-[10px]">{active ? 'Active' : 'Bypass'}</p>
                 </button>
               )
             })}
           </div>
 
-          {/* Sequence Mode */}
-          <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#7E8C98]">
-            Cycle Sequence Mode
-          </p>
-          <div
-            className={cn(
-              'mb-3 grid grid-cols-3 gap-1.5 rounded-xl border p-1',
-              isLight ? 'border-slate-200 bg-slate-100/80' : 'border-white/10 bg-white/[0.03]'
-            )}
-          >
-            {(['STAGGERED', 'PARALLEL', 'MANUAL'] as const).map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => setSequenceMode(mode)}
-                className={cn(
-                  'rounded-lg py-1.5 text-[10px] font-bold tracking-wide transition-colors',
-                  sequenceMode === mode
-                    ? 'bg-[#20D6C5] text-[#0B1118]'
-                    : isLight
-                      ? 'text-slate-600 hover:text-slate-900'
-                      : 'text-[#89949E] hover:text-[#F4F7FA]'
-                )}
-              >
-                {mode}
-              </button>
-            ))}
-          </div>
+          <div className={cn('divide-y', isLight ? 'divide-slate-200/70' : 'divide-white/[0.06]')}>
+            <div className={rowClass}>
+              <span className={labelClass}>Sequence Mode</span>
+              <div className="flex items-center gap-1">
+                {(['STAGGERED', 'PARALLEL', 'MANUAL'] as const).map((mode) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => setSequenceMode(mode)}
+                    className={cn(
+                      'rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors',
+                      sequenceMode === mode
+                        ? 'bg-[#F4F7FA] text-[#0B1118]'
+                        : isLight
+                          ? 'text-slate-600 hover:bg-slate-100'
+                          : 'text-[#89949E] hover:bg-white/[0.06]'
+                    )}
+                  >
+                    {mode}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-          <div className="flex flex-col gap-2">
-            {/* Historian Interval */}
-            <div className={tileClass}>
-              <span className={labelClass}>HISTORIAN LOGGING</span>
+            <div className={rowClass}>
+              <span className={labelClass}>Historian Interval</span>
               <div className="flex items-center gap-1">
                 {(['5s', '15s', '30s', '60s'] as const).map((iv) => (
                   <button
@@ -466,12 +340,12 @@ export function SterilizerSettingsPanel() {
                     type="button"
                     onClick={() => setLogInterval(iv)}
                     className={cn(
-                      'rounded-md px-2 py-0.5 text-[10px] font-bold transition-colors',
+                      'rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors',
                       logInterval === iv
-                        ? 'bg-[#20D6C5] text-[#0B1118]'
+                        ? 'bg-[#F4F7FA] text-[#0B1118]'
                         : isLight
-                          ? 'bg-slate-200/70 text-slate-600'
-                          : 'bg-white/[0.06] text-[#89949E]'
+                          ? 'text-slate-600 hover:bg-slate-100'
+                          : 'text-[#89949E] hover:bg-white/[0.06]'
                     )}
                   >
                     {iv}
@@ -480,12 +354,8 @@ export function SterilizerSettingsPanel() {
               </div>
             </div>
 
-            {/* Alert Push */}
-            <div className={tileClass}>
-              <div className="flex items-center gap-2">
-                <BellRing className="h-3.5 w-3.5 text-[#20D6C5]" />
-                <span className={labelClass}>Push Critical Cycle Alarms</span>
-              </div>
+            <div className={rowClass}>
+              <span className={labelClass}>Push Critical Cycle Alarms</span>
               <button
                 type="button"
                 onClick={() => setAlarmPush((v) => !v)}
@@ -507,36 +377,32 @@ export function SterilizerSettingsPanel() {
       </div>
 
       {/* Action Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div className="flex items-center gap-2 text-xs text-[#7E8C98]">
-          <SlidersHorizontal className="h-3.5 w-3.5 text-[#20D6C5]" />
-          <span>Parameters apply to PLC Sterilizer Controller ST1–ST4 &amp; BPV Header</span>
-        </div>
+      <div className="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+        <button
+          type="button"
+          onClick={handleReset}
+          className={cn(
+            'flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-medium transition-colors',
+            isLight
+              ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+              : 'border-white/10 bg-white/[0.04] text-[#B9C4CE] hover:text-[#F4F7FA]'
+          )}
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          Reset
+        </button>
 
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleReset}
-            className={cn(
-              'flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors',
-              isLight
-                ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                : 'border-white/12 bg-white/[0.05] text-[#B9C4CE] hover:text-[#F4F7FA]'
-            )}
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            Reset Defaults
-          </button>
-
-          <button
-            type="button"
-            onClick={handleSave}
-            className="flex items-center gap-1.5 rounded-full bg-[#20D6C5] px-5 py-2 text-xs font-bold text-[#0B1118] shadow-[0_0_16px_rgba(32,214,197,0.4)] transition-transform hover:scale-[1.02]"
-          >
-            <Check className="h-3.5 w-3.5" />
-            {savedToast ? 'Parameters Applied' : 'Apply to PLC'}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={handleSave}
+          className={cn(
+            'flex items-center gap-1.5 rounded-full px-5 py-2 text-xs font-semibold transition-opacity hover:opacity-90',
+            isLight ? 'bg-[#0F172A] text-white' : 'bg-[#F4F7FA] text-[#0B1118]'
+          )}
+        >
+          <Check className="h-3.5 w-3.5" />
+          {savedToast ? 'Applied' : 'Save changes'}
+        </button>
       </div>
     </div>
   )

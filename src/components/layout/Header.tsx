@@ -45,7 +45,7 @@ function LiveClock() {
   )
 }
 
-const PROCESS_TABS = [
+const STERILIZER_TABS = [
   { id: 'ai-grading', label: 'AI GRADING - FFB' },
   { id: 'overview', label: 'OVERVIEW' },
   { id: 'line-1', label: 'LINE 1' },
@@ -54,6 +54,14 @@ const PROCESS_TABS = [
   { id: 'line-4', label: 'LINE 4' },
   { id: 'trend', label: 'TREND' },
   { id: 'bpv', label: 'BPV' },
+] as const
+
+const BOILER_TABS = [
+  { id: 'overview', label: 'OVERVIEW' },
+  { id: 'furnace', label: 'FURNACE STATION' },
+  { id: 'water-tds', label: 'WATER LEVEL & TDS CONTROL' },
+  { id: 'grafik', label: 'GRAFIK' },
+  { id: 'water-treatment', label: 'WATER TREATMENT' },
 ] as const
 
 const VIEW_TABS = [
@@ -66,8 +74,12 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
   const navigate = useNavigate()
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
+  const stationParam = searchParams.get('station')
   const isSterilizerPage =
-    location.pathname === '/monitoring' && searchParams.get('station') === 'sterilizer-station'
+    location.pathname === '/monitoring' && stationParam === 'sterilizer-station'
+  const isBoilerPage =
+    location.pathname === '/monitoring' && stationParam === 'boiler-house'
+  const stationTabs = isBoilerPage ? BOILER_TABS : isSterilizerPage ? STERILIZER_TABS : null
   const activeProcessTab = searchParams.get('tab') ?? 'overview'
   const activeViewTab = searchParams.get('view') ?? 'process'
 
@@ -114,11 +126,11 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
       {/* Center/Left Cluster: Station/Line Tabs or Standard Header (Row 2 on < lg, Row 1 Left on lg+) */}
       <div className="order-last flex w-full flex-wrap items-center gap-2.5 lg:order-none lg:w-auto lg:flex-1">
 
-        {isSterilizerPage ? (
+        {stationTabs ? (
           <>
-            {/* Primary Process / Line Tabs (Sterilizer Station only) */}
+            {/* Primary Process / Station Tabs (Sterilizer or Boiler House) */}
             <div className="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1">
-              {PROCESS_TABS.map((tab) => {
+              {stationTabs.map((tab) => {
                 const isActive = activeProcessTab === tab.id
                 return (
                   <button

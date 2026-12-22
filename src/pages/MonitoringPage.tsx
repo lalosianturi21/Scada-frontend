@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { useSearchParams } from 'react-router-dom'
 import { TelemetryCharts } from '@/components/charts/TelemetryCharts'
 import { SensorCard } from '@/components/sensors/SensorCard'
+import { BoilerHouseMimic } from '@/components/stations/BoilerHouseMimic'
 import { SterilizerStationMimic } from '@/components/stations/SterilizerStationMimic'
 import { useScadaStore } from '@/store/useScadaStore'
 
@@ -13,7 +14,9 @@ export function MonitoringPage() {
   const viewParam = searchParams.get('view') ?? 'process'
 
   const isSterilizer = stationId === 'sterilizer-station'
-  const showTelemetryBelow = !isSterilizer || (tabParam === 'trend' && viewParam !== 'settings')
+  const isBoiler = stationId === 'boiler-house'
+  const showTelemetryBelow =
+    (!isSterilizer && !isBoiler) || (isSterilizer && tabParam === 'trend' && viewParam !== 'settings')
 
   return (
     <motion.div
@@ -23,6 +26,7 @@ export function MonitoringPage() {
       className="flex flex-col gap-5"
     >
       {isSterilizer && <SterilizerStationMimic />}
+      {isBoiler && <BoilerHouseMimic />}
 
       {showTelemetryBelow && (
         <>
