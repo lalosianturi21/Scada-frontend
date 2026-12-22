@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { createPortal } from 'react-dom'
 import {
   Activity,
   Bell,
@@ -80,6 +81,8 @@ const NAV_ITEMS: NavConfig[] = [
 export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
   const sidebarExpanded = useScadaStore((s) => s.sidebarExpanded)
   const toggleSidebar = useScadaStore((s) => s.toggleSidebar)
+  const theme = useScadaStore((s) => s.theme)
+  const isLight = theme === 'light'
   const alarms = useScadaStore((s) => s.alarms)
   const unacknowledgedCount = alarms.filter((a) => !a.acknowledged).length
 
@@ -105,8 +108,8 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
     onCloseMobile()
   }
 
-  const renderNavContent = (expanded: boolean) => (
-    <div ref={sidebarRef} className="relative flex h-full flex-col justify-between py-5">
+  const renderNavContent = (expanded: boolean, isMobile = false) => (
+    <div ref={isMobile ? undefined : sidebarRef} className="relative flex h-full flex-col justify-between py-5">
       <div>
         {/* Brand Logo + Expand Toggle */}
         <div
@@ -198,10 +201,10 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                 key={item.id}
                 className="relative"
                 onMouseEnter={() => {
-                  if (hasSub) setOpenMenuId(item.id)
+                  if (hasSub && !isMobile) setOpenMenuId(item.id)
                 }}
                 onMouseLeave={() => {
-                  if (hasSub) setOpenMenuId((prev) => (prev === item.id ? null : prev))
+                  if (hasSub && !isMobile) setOpenMenuId((prev) => (prev === item.id ? null : prev))
                 }}
               >
                 <NavLink
@@ -263,23 +266,34 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                   )}
                 </NavLink>
 
-                {/* Floating Glass Submenu Popover (Hover-triggered, No Scroll) */}
+                {/* Floating Glass Submenu Popover (Desktop Hover, Mobile Inline) */}
                 <AnimatePresence>
                   {hasSub && isSubOpen && item.subItems && (
                     <motion.div
-                      initial={{ opacity: 0, x: -6, scale: 0.97 }}
+                      initial={{ opacity: 0, x: isMobile ? 0 : -6, scale: 0.98 }}
                       animate={{ opacity: 1, x: 0, scale: 1 }}
-                      exit={{ opacity: 0, x: -6, scale: 0.97 }}
+                      exit={{ opacity: 0, x: isMobile ? 0 : -6, scale: 0.98 }}
                       transition={{ duration: 0.14 }}
                       className={cn(
                         'z-50',
-                        expanded
-                          ? 'mt-1.5 w-full lg:absolute lg:left-full lg:w-60 lg:pl-2 lg:mt-0'
-                          : 'fixed left-20 top-auto -mt-11 w-60 lg:absolute lg:left-full lg:mt-0 lg:pl-3',
-                        isBottomMenu ? 'lg:bottom-0' : 'lg:top-0'
+                        isMobile
+                          ? 'mt-1.5 w-full pl-3'
+                          : expanded
+                            ? 'mt-1.5 w-full lg:absolute lg:left-full lg:mt-0 lg:w-60 lg:pl-2'
+                            : 'fixed left-20 top-auto -mt-11 w-60 lg:absolute lg:left-full lg:mt-0 lg:pl-3',
+                        !isMobile && (isBottomMenu ? 'lg:bottom-0' : 'lg:top-0')
                       )}
                     >
-                      <div className="rounded-2xl border border-white/12 bg-[#101A23]/95 p-2 shadow-2xl backdrop-blur-xl">
+                      <div
+                        className={cn(
+                          'rounded-2xl border p-2 shadow-2xl',
+                          isMobile
+                            ? isLight
+                              ? 'border-slate-200 bg-slate-50/90'
+                              : 'border-white/10 bg-white/[0.04]'
+                            : 'border-white/12 bg-[#101A23]/95 backdrop-blur-xl'
+                        )}
+                      >
                         <p className="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#20D6C5]">
                           {item.label}
                         </p>
@@ -343,29 +357,38 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
         {renderNavContent(sidebarExpanded)}
       </motion.aside>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={onCloseMobile}
-              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
-            />
-            <motion.aside
-              initial={{ x: -260 }}
-              animate={{ x: 0 }}
-              exit={{ x: -260 }}
-              transition={{ duration: 0.22, ease: 'easeOut' }}
-              className="fixed inset-y-0 left-0 z-50 w-64 overflow-y-auto border-r border-white/10 bg-[#101A23]/95 backdrop-blur-xl lg:hidden"
-            >
-              {renderNavContent(true)}
-            </motion.aside>
-          </>
+      {/* Mobile Drawer rendered via Portal above glass-shell & CommandBar */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {mobileOpen && (
+              <>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={onCloseMobile}
+                  className="fixed inset-0 z-50 bg-black/55 lg:hidden"
+                />
+                <motion.aside
+                  initial={{ x: -272 }}
+                  animate={{ x: 0 }}
+                  exit={{ x: -272 }}
+                  transition={{ duration: 0.22, ease: 'easeOut' }}
+                  className={cn(
+                    'fixed inset-y-0 left-0 z-50 w-64 overflow-y-auto border-r shadow-2xl lg:hidden',
+                    isLight
+                      ? 'border-slate-200 bg-white'
+                      : 'border-white/10 bg-[#0E1722]'
+                  )}
+                >
+                  {renderNavContent(true, true)}
+                </motion.aside>
+              </>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   )
 }
