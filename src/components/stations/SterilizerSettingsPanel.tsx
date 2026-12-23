@@ -44,7 +44,11 @@ export function SterilizerSettingsPanel() {
   })
   const [sequenceMode, setSequenceMode] = useState<'STAGGERED' | 'PARALLEL' | 'MANUAL'>('STAGGERED')
   const [logInterval, setLogInterval] = useState<'5s' | '15s' | '30s' | '60s'>('15s')
+  const [maxConcurrent, setMaxConcurrent] = useState('2')
+  const [cycleTimeoutMin, setCycleTimeoutMin] = useState('65')
+  const [archiveRetentionDays, setArchiveRetentionDays] = useState('90')
   const [alarmPush, setAlarmPush] = useState(true)
+  const [autoPdfExport, setAutoPdfExport] = useState(true)
 
   const [savedToast, setSavedToast] = useState(false)
 
@@ -104,7 +108,11 @@ export function SterilizerSettingsPanel() {
     setUnitEnabled({ 1: true, 2: true, 3: false, 4: true })
     setSequenceMode('STAGGERED')
     setLogInterval('15s')
+    setMaxConcurrent('2')
+    setCycleTimeoutMin('65')
+    setArchiveRetentionDays('90')
     setAlarmPush(true)
+    setAutoPdfExport(true)
   }
 
   return (
@@ -292,16 +300,42 @@ export function SterilizerSettingsPanel() {
                   type="button"
                   onClick={() => setUnitEnabled((prev) => ({ ...prev, [num]: !prev[num] }))}
                   className={cn(
-                    'rounded-xl border py-2 text-center transition-colors',
-                    active
-                      ? 'border-[#36D17C]/40 bg-[#36D17C]/12 text-[#36D17C]'
-                      : isLight
-                        ? 'border-slate-200 bg-slate-100 text-slate-500'
-                        : 'border-white/[0.08] bg-white/[0.03] text-[#7E8C98]'
+                    'relative overflow-hidden rounded-lg border px-2.5 py-2 text-left transition-colors',
+                    isLight
+                      ? active
+                        ? 'border-slate-300 bg-white text-slate-900 shadow-sm'
+                        : 'border-slate-200/80 bg-slate-100/70 text-slate-500'
+                      : active
+                        ? 'border-white/15 bg-black/30 text-[#F4F7FA]'
+                        : 'border-white/[0.06] bg-black/15 text-[#7E8C98]'
                   )}
                 >
-                  <p className="font-display text-xs font-semibold">ST {num}</p>
-                  <p className="text-[10px]">{active ? 'Active' : 'Bypass'}</p>
+                  {active && (
+                    <span className="absolute inset-x-2 top-0 h-[1.5px] rounded-full bg-[#20D6C5]/70" />
+                  )}
+                  <div className="flex items-center justify-between">
+                    <span className="font-display text-xs font-semibold">ST {num}</span>
+                    <span
+                      className={cn(
+                        'h-1.5 w-1.5 rounded-full',
+                        active ? 'bg-[#36D17C]' : isLight ? 'bg-slate-400' : 'bg-[#7E8C98]'
+                      )}
+                    />
+                  </div>
+                  <p
+                    className={cn(
+                      'mt-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider',
+                      active
+                        ? isLight
+                          ? 'text-emerald-600'
+                          : 'text-[#36D17C]'
+                        : isLight
+                          ? 'text-slate-400'
+                          : 'text-[#7E8C98]'
+                    )}
+                  >
+                    {active ? 'ACTIVE' : 'BYPASS'}
+                  </p>
                 </button>
               )
             })}
@@ -310,19 +344,26 @@ export function SterilizerSettingsPanel() {
           <div className={cn('divide-y', isLight ? 'divide-slate-200/70' : 'divide-white/[0.06]')}>
             <div className={rowClass}>
               <span className={labelClass}>Sequence Mode</span>
-              <div className="flex items-center gap-1">
+              <div
+                className={cn(
+                  'inline-flex items-center rounded-lg border p-0.5',
+                  isLight ? 'border-slate-200 bg-slate-100' : 'border-white/10 bg-black/25'
+                )}
+              >
                 {(['STAGGERED', 'PARALLEL', 'MANUAL'] as const).map((mode) => (
                   <button
                     key={mode}
                     type="button"
                     onClick={() => setSequenceMode(mode)}
                     className={cn(
-                      'rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors',
+                      'rounded-md px-2 py-1 font-mono text-[10px] font-semibold transition-colors',
                       sequenceMode === mode
-                        ? 'bg-[#F4F7FA] text-[#0B1118]'
+                        ? isLight
+                          ? 'bg-white text-slate-900 shadow-sm'
+                          : 'bg-[#20D6C5]/15 text-[#20D6C5]'
                         : isLight
-                          ? 'text-slate-600 hover:bg-slate-100'
-                          : 'text-[#89949E] hover:bg-white/[0.06]'
+                          ? 'text-slate-600 hover:text-slate-900'
+                          : 'text-[#89949E] hover:text-[#F4F7FA]'
                     )}
                   >
                     {mode}
@@ -333,19 +374,26 @@ export function SterilizerSettingsPanel() {
 
             <div className={rowClass}>
               <span className={labelClass}>Historian Interval</span>
-              <div className="flex items-center gap-1">
+              <div
+                className={cn(
+                  'inline-flex items-center rounded-lg border p-0.5',
+                  isLight ? 'border-slate-200 bg-slate-100' : 'border-white/10 bg-black/25'
+                )}
+              >
                 {(['5s', '15s', '30s', '60s'] as const).map((iv) => (
                   <button
                     key={iv}
                     type="button"
                     onClick={() => setLogInterval(iv)}
                     className={cn(
-                      'rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors',
+                      'rounded-md px-2 py-1 font-mono text-[10px] font-semibold transition-colors',
                       logInterval === iv
-                        ? 'bg-[#F4F7FA] text-[#0B1118]'
+                        ? isLight
+                          ? 'bg-white text-slate-900 shadow-sm'
+                          : 'bg-[#20D6C5]/15 text-[#20D6C5]'
                         : isLight
-                          ? 'text-slate-600 hover:bg-slate-100'
-                          : 'text-[#89949E] hover:bg-white/[0.06]'
+                          ? 'text-slate-600 hover:text-slate-900'
+                          : 'text-[#89949E] hover:text-[#F4F7FA]'
                     )}
                   >
                     {iv}
@@ -354,24 +402,48 @@ export function SterilizerSettingsPanel() {
               </div>
             </div>
 
-            <div className={rowClass}>
-              <span className={labelClass}>Push Critical Cycle Alarms</span>
-              <button
-                type="button"
-                onClick={() => setAlarmPush((v) => !v)}
-                className={cn(
-                  'h-5 w-10 shrink-0 rounded-full p-0.5 transition-colors',
-                  alarmPush ? 'bg-[#20D6C5]' : isLight ? 'bg-slate-300' : 'bg-white/15'
-                )}
-              >
-                <span
+            {[
+              { label: 'Max Concurrent Vessels', value: maxConcurrent, onChange: setMaxConcurrent, unit: 'unit' },
+              { label: 'Cycle Timeout Warning', value: cycleTimeoutMin, onChange: setCycleTimeoutMin, unit: 'min' },
+              { label: 'Batch Log Retention', value: archiveRetentionDays, onChange: setArchiveRetentionDays, unit: 'day' },
+            ].map((row) => (
+              <div key={row.label} className={rowClass}>
+                <span className={labelClass}>{row.label}</span>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={row.value}
+                    onChange={(e) => row.onChange(e.target.value)}
+                    className={inputClass}
+                  />
+                  <span className="w-6 text-[11px] text-[#7E8C98]">{row.unit}</span>
+                </div>
+              </div>
+            ))}
+
+            {[
+              { label: 'Push Critical Cycle Alarms', value: alarmPush, onToggle: () => setAlarmPush((v) => !v) },
+              { label: 'Auto-Export Batch PDF Log', value: autoPdfExport, onToggle: () => setAutoPdfExport((v) => !v) },
+            ].map((toggle) => (
+              <div key={toggle.label} className={rowClass}>
+                <span className={labelClass}>{toggle.label}</span>
+                <button
+                  type="button"
+                  onClick={toggle.onToggle}
                   className={cn(
-                    'block h-4 w-4 rounded-full bg-[#0B1118] transition-transform',
-                    alarmPush ? 'translate-x-5' : 'translate-x-0'
+                    'h-5 w-10 shrink-0 rounded-full p-0.5 transition-colors',
+                    toggle.value ? 'bg-[#20D6C5]' : isLight ? 'bg-slate-300' : 'bg-white/15'
                   )}
-                />
-              </button>
-            </div>
+                >
+                  <span
+                    className={cn(
+                      'block h-4 w-4 rounded-full bg-[#0B1118] transition-transform',
+                      toggle.value ? 'translate-x-5' : 'translate-x-0'
+                    )}
+                  />
+                </button>
+              </div>
+            ))}
           </div>
         </div>
       </div>
