@@ -92,7 +92,7 @@ export function WaterLevelPanel() {
             : 'border-white/10 bg-[#0B1118]/45'
         )}
       >
-        <div className="relative mx-auto min-w-[580px] max-w-[760px] pt-6 pb-4">
+        <div className="relative mx-auto min-w-[580px] max-w-[820px] pt-2 pb-2">
           <img
             src={waterDrumImg}
             alt="Steam Drum Water Level & Feedwater Control"
@@ -103,11 +103,11 @@ export function WaterLevelPanel() {
             <div className="pointer-events-auto relative h-full w-full">
               {/* Top Drum Tags */}
               <DrumTag
-                label="WATER LEVEL"
+                label="DRUM LEVEL"
                 value="53.32 %"
                 isLight={isLight}
                 accent="green"
-                className="absolute left-[14%] top-[3%] z-20"
+                className="absolute left-[18%] top-[4%] z-20"
               />
               <DrumTag
                 label="STEAM TEMP"
@@ -121,56 +121,70 @@ export function WaterLevelPanel() {
                 value="20.2 Bar"
                 isLight={isLight}
                 accent="cyan"
-                className="absolute left-[49%] top-[1%] z-20"
+                className="absolute left-[50%] top-[4%] z-20"
               />
               <DrumTag
                 label="STEAM FLOW"
                 value="19.4 T/H"
                 isLight={isLight}
                 accent="cyan"
-                className="absolute left-[65%] top-[3%] z-20"
+                className="absolute left-[66%] top-[4%] z-20"
               />
 
-              {/* Feedwater Flow & Control Valve */}
-              <DrumTag
-                label="WATER FLOW"
-                value="30.0 T/H"
-                isLight={isLight}
-                accent="cyan"
-                className="absolute left-[12%] top-[40%] z-20"
-              />
+              {/* Left Inlet: Feedwater Control Valve & Flow */}
               <DrumTag
                 label="CONTROL VALVE"
                 value={`${levelManualScale} %`}
                 isLight={isLight}
                 accent="green"
-                className="absolute left-[30%] top-[53%] z-20"
+                className="absolute left-[2%] top-[34%] z-20"
+              />
+              <DrumTag
+                label="WATER FLOW"
+                value="30.0 T/H"
+                isLight={isLight}
+                accent="cyan"
+                className="absolute left-[2%] top-[52%] z-20"
               />
 
-              {/* Pump Labels */}
-              <span
-                className={cn(
-                  'absolute bottom-[7%] left-[6%] rounded-md px-2 py-0.5 font-display text-[10px] font-bold',
-                  isLight ? 'bg-white/85 text-slate-900' : 'bg-[#0E1722]/80 text-[#F4F7FA]'
-                )}
-              >
-                FWP 1
-              </span>
-              <span
-                className={cn(
-                  'absolute bottom-[7%] left-[31%] rounded-md px-2 py-0.5 font-display text-[10px] font-bold',
-                  isLight ? 'bg-white/85 text-slate-900' : 'bg-[#0E1722]/80 text-[#F4F7FA]'
-                )}
-              >
-                FWP 2
-              </span>
+              {/* Drum Transmitter */}
+              <DrumTag
+                label="LEVEL TRANSMITTER"
+                value="53.32 %"
+                isLight={isLight}
+                accent="green"
+                className="absolute left-[49%] top-[35%] z-20 w-[104px] sm:w-[112px] xl:w-[122px]"
+              />
+
+              {/* Right Assembly: TDS Sensor, Blowdown Valve & Controller */}
+              <DrumTag
+                label="TDS SENSOR"
+                value="420 ppm"
+                isLight={isLight}
+                accent="amber"
+                className="absolute left-[61%] top-[32%] z-20"
+              />
+              <DrumTag
+                label="BLOWDOWN VALVE"
+                value="18 %"
+                isLight={isLight}
+                accent="cyan"
+                className="absolute left-[75%] top-[32%] z-20 w-[98px] sm:w-[106px] xl:w-[116px]"
+              />
+              <DrumTag
+                label="TDS CONTROLLER"
+                value="AUTO"
+                isLight={isLight}
+                accent="green"
+                className="absolute right-[2%] top-[52%] z-20 w-[96px] sm:w-[104px] xl:w-[114px]"
+              />
 
               {/* Mute Alarm Pill */}
               <button
                 type="button"
                 onClick={() => setMuted((m) => !m)}
                 className={cn(
-                  'absolute bottom-[10%] left-[52%] z-20 flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-bold tracking-wider transition-colors',
+                  'absolute bottom-[2%] left-[46%] z-20 flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-bold tracking-wider transition-colors',
                   muted
                     ? 'border-[#FF653F]/50 bg-[#FF653F]/15 text-[#FF653F]'
                     : isLight

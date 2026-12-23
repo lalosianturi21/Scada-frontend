@@ -1,4 +1,4 @@
-import waterTreatmentImg from '@/assets/water-treatment.webp'
+import waterTreatmentImg from '@/assets/water-treatment.png'
 import { useScadaStore } from '@/store/useScadaStore'
 import { cn } from '@/utils/cn'
 
@@ -77,7 +77,7 @@ function WtCard({
                 row.tone === 'green' && (isLight ? 'text-[#16A34A]' : 'text-[#36D17C]'),
                 row.tone === 'amber' && (isLight ? 'text-[#D97706]' : 'text-[#FFAD32]'),
                 (!row.tone || row.tone === 'cyan') &&
-                  (isLight ? 'text-[#0284C7]' : 'text-[#20D6C5]')
+                (isLight ? 'text-[#0284C7]' : 'text-[#20D6C5]')
               )}
             >
               {row.value}
@@ -96,13 +96,13 @@ export function WaterTreatmentPanel() {
   return (
     <div
       className={cn(
-        'overflow-x-auto rounded-2xl border p-3 transition-colors',
+        'overflow-x-auto overflow-y-hidden rounded-2xl border px-3 pt-2 pb-3 transition-colors',
         isLight
           ? 'border-slate-200/80 bg-slate-100/75'
           : 'border-white/10 bg-[#0B1118]/45'
       )}
     >
-      <div className="relative mx-auto min-w-[880px] max-w-[1140px] pt-6 pb-8">
+      <div className="relative mx-auto -mt-12 -mb-6 min-w-[880px] max-w-[1140px] xl:-mt-16 xl:-mb-8">
         <img
           src={waterTreatmentImg}
           alt="Boiler Water Treatment Plant P&ID"
@@ -116,7 +116,7 @@ export function WaterTreatmentPanel() {
               title="WATER QUALITY"
               isLight={isLight}
               accent="green"
-              className="absolute left-[1%] top-[2%] z-20 w-[122px] xl:w-[140px]"
+              className="absolute left-[1%] top-[13%] z-20 w-[118px] xl:w-[134px]"
               rows={[
                 { label: 'FW LEVEL', value: '80 %', tone: 'green' },
                 { label: 'FW TDS', value: '45 ppm' },
@@ -125,188 +125,122 @@ export function WaterTreatmentPanel() {
             />
 
             <WtCard
-              title="SYSTEM PROCESS"
+              title="SYSTEM STATUS"
               isLight={isLight}
               accent="green"
-              className="absolute left-[15%] top-[2%] z-20 w-[118px] xl:w-[134px]"
+              className="absolute left-[14.5%] top-[13%] z-20 w-[120px] xl:w-[136px]"
               rows={[
                 { label: 'SOFTENER', value: 'RUNNING', tone: 'green' },
                 { label: 'DEMIN', value: 'RUNNING', tone: 'green' },
-                { label: 'FEEDWATER', value: 'NORMAL', tone: 'green' },
+                { label: 'DOSING', value: 'NORMAL', tone: 'green' },
               ]}
             />
 
-            {/* Softener & NaCl */}
+            {/* Raw Water Tank & Pump (Left) */}
             <WtCard
-              title="INLET HARDNESS"
+              title="RAW WATER TANK"
               isLight={isLight}
               accent="amber"
-              className="absolute left-[2.5%] top-[28%] z-20 w-[88px] xl:w-[100px]"
-              rows={[{ label: 'RAW', value: '35 ppm', tone: 'amber' }]}
+              className="absolute left-[1%] top-[32%] z-20 w-[110px] xl:w-[124px]"
+              rows={[
+                { label: 'LEVEL', value: '84 %', tone: 'green' },
+                { label: 'HARDNESS', value: '35 ppm', tone: 'amber' },
+                { label: 'FLOW', value: '26.4 m³/h' },
+              ]}
             />
 
-            <span
-              className={cn(
-                'absolute bottom-[20%] left-[3%] -rotate-90 font-display text-[11px] font-bold tracking-wider xl:text-xs',
-                isLight ? 'text-slate-800' : 'text-[#0B1118]'
-              )}
-            >
-              NaCl
-            </span>
+            <WtCard
+              title="RAW WATER PUMP"
+              isLight={isLight}
+              accent="cyan"
+              className="absolute bottom-[10%] left-[12%] z-20 w-[108px] xl:w-[120px]"
+              rows={[
+                { label: 'PUMP 1', value: '10 A' },
+                { label: 'PRESS', value: '3.8 bar' },
+              ]}
+            />
 
+            {/* Two Filter / Softener / Demin Vessels (Center-Left) */}
             <WtCard
               title="SOFTENER"
               isLight={isLight}
               accent="cyan"
-              className="absolute left-[14%] top-[56%] z-20 w-[96px] xl:w-[108px]"
-              rows={[{ label: 'PRESS', value: '3.65 bar' }]}
-            />
-
-            <WtCard
-              title="PUMP 1 (BRINE)"
-              isLight={isLight}
-              accent="cyan"
-              className="absolute bottom-[13%] left-[9%] z-20 w-[86px] xl:w-[98px]"
-              rows={[{ label: 'AMP', value: '10 A' }]}
-            />
-
-            {/* Demin & H2SO4 */}
-            <WtCard
-              title="OUTLET HARDNESS"
-              isLight={isLight}
-              accent="amber"
-              className="absolute left-[25%] top-[28%] z-20 w-[92px] xl:w-[104px]"
-              rows={[{ label: 'SOFTENER', value: '15 ppm', tone: 'amber' }]}
-            />
-
-            <span
-              className={cn(
-                'absolute bottom-[20%] left-[27.5%] -rotate-90 font-display text-[11px] font-bold tracking-wider xl:text-xs',
-                isLight ? 'text-slate-800' : 'text-[#0B1118]'
-              )}
-            >
-              H₂SO₄
-            </span>
-
-            <WtCard
-              title="DEMIN"
-              isLight={isLight}
-              accent="cyan"
-              className="absolute left-[38%] top-[56%] z-20 w-[96px] xl:w-[108px]"
-              rows={[{ label: 'PRESS', value: '3.65 bar' }]}
-            />
-
-            <WtCard
-              title="PUMP 2 (ACID)"
-              isLight={isLight}
-              accent="cyan"
-              className="absolute bottom-[13%] left-[33%] z-20 w-[86px] xl:w-[98px]"
-              rows={[{ label: 'AMP', value: '10 A' }]}
-            />
-
-            <WtCard
-              title="PUMP 3"
-              isLight={isLight}
-              accent="cyan"
-              className="absolute bottom-[10%] left-[44%] z-20 w-[76px] xl:w-[86px]"
-              rows={[{ label: 'AMP', value: '10 A' }]}
-            />
-
-            <WtCard
-              title="FINAL HARDNESS"
-              isLight={isLight}
-              accent="green"
-              className="absolute bottom-[1%] left-[45%] z-20 w-[90px] xl:w-[102px]"
-              rows={[{ label: 'DEMIN', value: '0 ppm', tone: 'green' }]}
-            />
-
-            <WtCard
-              title="PUMP 4"
-              isLight={isLight}
-              accent="cyan"
-              className="absolute bottom-[10%] left-[56%] z-20 w-[76px] xl:w-[86px]"
-              rows={[{ label: 'AMP', value: '10 A' }]}
-            />
-
-            {/* Top-Right: Deaerator & Dosing */}
-            <WtCard
-              title="DEAERATOR"
-              isLight={isLight}
-              accent="cyan"
-              className="absolute left-[56%] top-[14%] z-20 w-[104px] xl:w-[118px]"
+              className="absolute left-[30%] top-[23%] z-20 w-[98px] xl:w-[110px]"
               rows={[
                 { label: 'PRESS', value: '3.65 bar' },
-                { label: 'TEMP', value: '110.6 °C', tone: 'amber' },
+                { label: 'OUTLET', value: '15 ppm', tone: 'amber' },
               ]}
             />
 
             <WtCard
-              title="LP VALVE"
+              title="DEMIN VESSEL"
               isLight={isLight}
               accent="cyan"
-              className="absolute left-[69.5%] top-[8%] z-20 w-[86px] xl:w-[98px]"
-              rows={[{ label: 'PRESS', value: '3.65 bar' }]}
-            />
-
-            <WtCard
-              title="TO BOILER PUMP"
-              isLight={isLight}
-              accent="cyan"
-              className="absolute right-[1.5%] top-[12%] z-20 w-[98px] xl:w-[112px]"
+              className="absolute left-[41%] top-[23%] z-20 w-[102px] xl:w-[114px]"
               rows={[
-                { label: 'PUMP 1', value: '10 A' },
-                { label: 'PUMP 2', value: '10 A' },
+                { label: 'PRESS', value: '3.65 bar' },
+                { label: 'HARDNESS', value: '0 ppm', tone: 'green' },
               ]}
             />
 
+            {/* Slender Polisher Vessel (Center) */}
             <WtCard
-              title="TO BOILER FLOW"
+              title="POLISHER"
               isLight={isLight}
-              accent="green"
-              className="absolute right-[1%] top-[35%] z-20 w-[98px] xl:w-[112px]"
-              rows={[{ label: 'FLOW', value: '23.6 m³/hr', tone: 'green' }]}
+              accent="cyan"
+              className="absolute left-[52%] top-[27%] z-20 w-[96px] xl:w-[108px]"
+              rows={[
+                { label: 'DP', value: '0.25 bar' },
+                { label: 'FLOW', value: '25.8 m³/h' },
+              ]}
             />
 
-            {/* Feedwater Storage Tank & Pumps */}
+            {/* Chemical Dosing Skid & Pumps (Center-Right Bottom) */}
             <WtCard
-              title="FW TANK"
+              title="CHEMICAL DOSING"
               isLight={isLight}
               accent="green"
-              className="absolute left-[64%] top-[52%] z-20 w-[98px] xl:w-[112px]"
+              className="absolute left-[59.5%] top-[47%] z-20 w-[108px] xl:w-[120px]"
+              rows={[
+                { label: 'PHOSPHATE', value: 'RUN', tone: 'green' },
+                { label: 'SCAVENGER', value: 'RUN', tone: 'green' },
+              ]}
+            />
+
+            {/* Feedwater Storage Tank (Right) */}
+            <WtCard
+              title="FEEDWATER TANK"
+              isLight={isLight}
+              accent="green"
+              className="absolute left-[72%] top-[36%] z-20 w-[106px] xl:w-[120px]"
               rows={[
                 { label: 'LEVEL', value: '80 %', tone: 'green' },
-                { label: 'TEMP', value: '110.6 °C', tone: 'amber' },
+                { label: 'TEMP', value: '104.8 °C', tone: 'amber' },
+                { label: 'TDS', value: '45 ppm' },
               ]}
             />
 
+            {/* Boiler Feed Pump & Header (Far Right) */}
             <WtCard
-              title="DEAERATOR PUMP"
+              title="TO BOILER HEADER"
               isLight={isLight}
-              accent="cyan"
-              className="absolute bottom-[16%] left-[70%] z-20 w-[98px] xl:w-[112px]"
+              accent="green"
+              className="absolute right-[1%] top-[38%] z-20 w-[108px] xl:w-[122px]"
               rows={[
-                { label: 'PUMP 1', value: '10 A' },
-                { label: 'PUMP 2', value: '10 A' },
+                { label: 'FLOW', value: '23.6 m³/h', tone: 'green' },
+                { label: 'PRESS', value: '24.5 bar' },
               ]}
             />
 
             <WtCard
-              title="VALVE PUMP"
+              title="BOILER FEED PUMP"
               isLight={isLight}
               accent="cyan"
-              className="absolute bottom-[16%] right-[1.5%] z-20 w-[96px] xl:w-[108px]"
+              className="absolute bottom-[10%] right-[1%] z-20 w-[108px] xl:w-[122px]"
               rows={[
-                { label: 'PUMP 1', value: '10 A' },
-                { label: 'PUMP 2', value: '10 A' },
+                { label: 'PUMP 1', value: '14.2 A' },
+                { label: 'STATUS', value: 'RUNNING', tone: 'green' },
               ]}
-            />
-
-            <WtCard
-              title="STEAM IN"
-              isLight={isLight}
-              accent="cyan"
-              className="absolute bottom-[2%] right-[8%] z-20 w-[96px] xl:w-[108px]"
-              rows={[{ label: 'PRESS', value: '3.05 bar' }]}
             />
           </div>
         </div>

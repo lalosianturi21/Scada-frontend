@@ -302,7 +302,7 @@ export function SterilizerStationMimic() {
                 {/* Top-Left Summary Card: BACK PRESSURE VESSEL (matching Sterilizer Overview card size) */}
                 <div
                   className={cn(
-                    'absolute left-[13%] top-[3%] z-20 w-[190px] overflow-hidden rounded-xl border backdrop-blur-md transition-all xl:w-[210px]',
+                    'absolute left-[2%] top-[2%] z-20 w-[190px] overflow-hidden rounded-xl border backdrop-blur-md transition-all xl:w-[210px]',
                     isLight
                       ? 'border-slate-200/90 bg-white/92 shadow-[0_8px_20px_-6px_rgba(15,23,42,0.10)]'
                       : 'border-white/12 bg-[#0E1722]/88 shadow-[0_10px_24px_-6px_rgba(0,0,0,0.6)]'
@@ -385,7 +385,7 @@ export function SterilizerStationMimic() {
                 </div>
 
                 {/* Mid-Left Boiler Pressure Tag */}
-                <div className="absolute left-[4%] top-[47%] z-20">
+                <div className="absolute left-[1%] top-[46%] z-20">
                   <TagBadge
                     label="BOILER PRESSURE"
                     value="23.49 Bar"
@@ -394,8 +394,18 @@ export function SterilizerStationMimic() {
                   />
                 </div>
 
-                {/* Bottom-Left Make-Up Valve Tag */}
-                <div className="absolute bottom-[8%] left-[19%] z-20">
+                {/* Top-Center Safety / Relief Valve Tag */}
+                <div className="absolute left-[43%] top-[8%] z-20">
+                  <TagBadge
+                    label="SAFETY VALVE"
+                    value="NORMAL"
+                    valueColor="green"
+                    isLight={isLight}
+                  />
+                </div>
+
+                {/* Bottom-Center Make-Up / Drain Valve Tag */}
+                <div className="absolute bottom-[5%] left-[60%] z-20">
                   <TagBadge
                     label="MAKE-UP VALVE"
                     value={bpvMakeUp === 'OPEN' ? '45 %' : '0 %'}
@@ -406,7 +416,7 @@ export function SterilizerStationMimic() {
                 </div>
 
                 {/* Center Vessel Pressure Tag */}
-                <div className="absolute bottom-[20%] left-[61%] z-20">
+                <div className="absolute left-[51%] top-[54%] z-20">
                   <TagBadge
                     label="PRESSURE BPV"
                     value="3.06 BAR"
@@ -418,7 +428,7 @@ export function SterilizerStationMimic() {
                 {/* Top-Right Atmospheric Vent Label */}
                 <div
                   className={cn(
-                    'absolute right-[2%] top-[14%] z-20 flex flex-col items-center text-[8px] font-bold tracking-wider',
+                    'absolute right-[2%] top-[22%] z-20 flex flex-col items-center text-[8px] font-bold tracking-wider',
                     isLight ? 'text-slate-700' : 'text-[#B9C4CE]'
                   )}
                 >
@@ -427,7 +437,7 @@ export function SterilizerStationMimic() {
                 </div>
 
                 {/* Right Blow-Off Valve Tag */}
-                <div className="absolute bottom-[36%] right-[1.5%] z-20">
+                <div className="absolute right-[2%] top-[41%] z-20">
                   <TagBadge
                     label="BLOW-OFF VALVE"
                     value={bpvSurplus === 'OPEN' ? '84 %' : '0 %'}
@@ -463,8 +473,8 @@ export function SterilizerStationMimic() {
                 {/* Tag Cards matching Overview TagBadge styling */}
                 <div className="pointer-events-none absolute inset-0">
                   <div className="pointer-events-auto relative h-full w-full">
-                    {/* Exhaust Steam Top Left */}
-                    <div className="absolute left-[1%] top-[1%] z-20">
+                    {/* Exhaust Steam Top Right (by outlet riser & blue valve) */}
+                    <div className="absolute right-[1%] top-[5%] z-20">
                       <TagBadge
                         label="EXHAUST VALVE"
                         value={activeLineUnit.exhaustSteam}
@@ -473,8 +483,8 @@ export function SterilizerStationMimic() {
                       />
                     </div>
 
-                    {/* Inlet Steam 1 */}
-                    <div className="absolute left-[1%] top-[21%] z-20">
+                    {/* Inlet Steam 1 (above lower-left inlet pipe) */}
+                    <div className="absolute left-[1%] top-[38%] z-20">
                       <TagBadge
                         label="STEAM INLET 1"
                         value={activeLineUnit.inletSteam1}
@@ -483,8 +493,8 @@ export function SterilizerStationMimic() {
                       />
                     </div>
 
-                    {/* Inlet Steam 2 */}
-                    <div className="absolute left-[1%] top-[41%] z-20">
+                    {/* Inlet Steam 2 (by lower-left inlet valve & gauge) */}
+                    <div className="absolute left-[1%] top-[53%] z-20">
                       <TagBadge
                         label="STEAM INLET 2"
                         value={`${activeLineUnit.inletSteam2Percent} %`}
@@ -492,8 +502,8 @@ export function SterilizerStationMimic() {
                       />
                     </div>
 
-                    {/* Flashing */}
-                    <div className="absolute left-[1%] top-[61%] z-20">
+                    {/* Flashing Valve (below lower-left inlet pipe) */}
+                    <div className="absolute left-[1%] top-[68%] z-20">
                       <TagBadge
                         label="FLASHING VALVE"
                         value={activeLineUnit.flashing}
@@ -502,8 +512,8 @@ export function SterilizerStationMimic() {
                       />
                     </div>
 
-                    {/* Pressure (Center Mid of Vessel) */}
-                    <div className="absolute left-[26%] top-[27%] z-20">
+                    {/* Pressure (Upper Smooth Vessel Body) */}
+                    <div className="absolute left-[34%] top-[28%] z-20">
                       <TagBadge
                         label="VESSEL PRESSURE"
                         value={`${activeLineUnit.pressure.toFixed(2)} Bar`}
@@ -512,8 +522,8 @@ export function SterilizerStationMimic() {
                       />
                     </div>
 
-                    {/* Temperature (Center Lower of Vessel) */}
-                    <div className="absolute left-[26%] top-[49%] z-20">
+                    {/* Temperature (Right of Hatch Door) */}
+                    <div className="absolute right-[8%] top-[48%] z-20">
                       <TagBadge
                         label="VESSEL TEMP"
                         value={`${activeLineUnit.temp.toFixed(2)} °C`}
@@ -522,10 +532,10 @@ export function SterilizerStationMimic() {
                       />
                     </div>
 
-                    {/* Condensate (Bottom Right Pipe) */}
-                    <div className="absolute left-[31%] bottom-[2%] z-20">
+                    {/* Condensate Drain (Bottom Right Pipe & Blue Valve) */}
+                    <div className="absolute bottom-[18%] right-[2%] z-20">
                       <TagBadge
-                        label="CONDENSATE DRAIN"
+                        label="CONDENSATE"
                         value={activeLineUnit.condensate}
                         isLight={isLight}
                         onClick={() => toggleValve(activeLineUnit.id, 'condensate')}
@@ -950,8 +960,8 @@ export function SterilizerStationMimic() {
               <div className="pointer-events-none absolute inset-0 grid grid-cols-4">
                 {units.map((unit) => (
                   <div key={unit.id} className="pointer-events-auto relative h-full">
-                    {/* Exhaust Steam Tag (Top Left Pipe) */}
-                    <div className="absolute left-[4%] top-[4%] z-20">
+                    {/* Exhaust Steam Tag (Top Right Pipe & Blue Valve) */}
+                    <div className="absolute right-[2%] top-[4%] z-20">
                       <TagBadge
                         label="EXHAUST VALVE"
                         value={unit.exhaustSteam}
@@ -960,8 +970,8 @@ export function SterilizerStationMimic() {
                       />
                     </div>
 
-                    {/* Inlet Steam 1 (Upper Left Pipe) */}
-                    <div className="absolute left-[4%] top-[27%] z-20">
+                    {/* Inlet Steam 1 (Mid Left above Inlet Pipe) */}
+                    <div className="absolute left-[2%] top-[44%] z-20">
                       <TagBadge
                         label="STEAM INLET 1"
                         value={unit.inletSteam1}
@@ -970,8 +980,8 @@ export function SterilizerStationMimic() {
                       />
                     </div>
 
-                    {/* Inlet Steam 2 (Mid Left Pipe) */}
-                    <div className="absolute left-[4%] top-[47%] z-20">
+                    {/* Inlet Steam 2 (Lower Left by Inlet Valve) */}
+                    <div className="absolute left-[2%] top-[59%] z-20">
                       <TagBadge
                         label="STEAM INLET 2"
                         value={`${unit.inletSteam2Percent} %`}
@@ -979,8 +989,8 @@ export function SterilizerStationMimic() {
                       />
                     </div>
 
-                    {/* Flashing (Lower Left Pipe) */}
-                    <div className="absolute left-[4%] top-[67%] z-20">
+                    {/* Flashing (Bottom Left below Inlet Pipe) */}
+                    <div className="absolute left-[2%] top-[74%] z-20">
                       <TagBadge
                         label="FLASHING VALVE"
                         value={unit.flashing}
@@ -989,10 +999,10 @@ export function SterilizerStationMimic() {
                       />
                     </div>
 
-                    {/* Condensate (Bottom Right Pipe) */}
-                    <div className="absolute bottom-[4%] right-[4%] z-20">
+                    {/* Condensate (Bottom Right Pipe & Blue Valve) */}
+                    <div className="absolute bottom-[4%] right-[2%] z-20">
                       <TagBadge
-                        label="CONDENSATE DRAIN"
+                        label="CONDENSATE"
                         value={unit.condensate}
                         isLight={isLight}
                         onClick={() => toggleValve(unit.id, 'condensate')}

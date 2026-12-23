@@ -189,13 +189,13 @@ export function BoilerHouseMimic() {
         /* Horizontal Scrollable Boiler Mimic Container */
         <div
           className={cn(
-            'overflow-x-auto rounded-2xl border p-3 transition-colors',
+            'overflow-x-auto overflow-y-hidden rounded-2xl border px-3 pt-2 pb-3 transition-colors',
             isLight
               ? 'border-slate-200/80 bg-slate-100/75'
               : 'border-white/10 bg-[#0B1118]/45'
           )}
         >
-          <div className="relative mx-auto min-w-[880px] max-w-[1120px] pt-8 pb-4">
+          <div className="relative mx-auto -mt-10 -mb-2 min-w-[880px] max-w-[1120px] xl:-mt-12 xl:-mb-3">
             <img
               src={boilerImg}
               alt="Boiler House P&ID"
@@ -209,7 +209,7 @@ export function BoilerHouseMimic() {
                   title="STEAM"
                   isLight={isLight}
                   accent="cyan"
-                  className="absolute left-[1%] top-[2%] z-20 w-[108px] xl:w-[122px]"
+                  className="absolute left-[1%] top-[11%] z-20 w-[108px] xl:w-[122px]"
                   rows={[
                     { label: 'PRESS', value: '20.29 Bar' },
                     { label: 'FLOW', value: '27.4 T/H' },
@@ -222,7 +222,7 @@ export function BoilerHouseMimic() {
                   title="STEAM DRUM"
                   isLight={isLight}
                   accent="cyan"
-                  className="absolute left-[35%] top-[1%] z-20 w-[120px] xl:w-[136px]"
+                  className="absolute left-[35%] top-[10%] z-20 w-[120px] xl:w-[136px]"
                   rows={[
                     { label: 'PRESSURE', value: '22.1 bar' },
                     { label: 'STEAM FLOW', value: '24.7 mt/hr' },
@@ -236,7 +236,7 @@ export function BoilerHouseMimic() {
                   title="BOILER HOUSE SCORE"
                   isLight={isLight}
                   accent="green"
-                  className="absolute left-[49.5%] top-[1%] z-20 w-[118px] xl:w-[134px]"
+                  className="absolute left-[49.5%] top-[10%] z-20 w-[118px] xl:w-[134px]"
                   rows={[
                     { label: 'SCORE', value: '100 %', tone: 'green' },
                     { label: 'THROUGHPUT', value: '25 m³/hr' },
@@ -249,7 +249,7 @@ export function BoilerHouseMimic() {
                   title="EFFICIENCY & EMISSION"
                   isLight={isLight}
                   accent="green"
-                  className="absolute left-[63.5%] top-[1%] z-20 w-[138px] xl:w-[156px]"
+                  className="absolute left-[63.5%] top-[10%] z-20 w-[138px] xl:w-[156px]"
                   rows={[
                     { label: 'PRESS STABILITY', value: '100 %', tone: 'green' },
                     { label: 'COMBUSTION EFF', value: '100 %', tone: 'green' },
@@ -257,12 +257,12 @@ export function BoilerHouseMimic() {
                   ]}
                 />
 
-                {/* Mid-Left: Fuel Feeder */}
+                {/* Mid-Left: Fuel Conveyor & Feeder */}
                 <BoilerCard
                   title="FUEL FEEDER"
                   isLight={isLight}
                   accent="cyan"
-                  className="absolute left-[2%] top-[24%] z-20 w-[102px] xl:w-[116px]"
+                  className="absolute left-[3%] top-[31%] z-20 w-[102px] xl:w-[116px]"
                   rows={[
                     { label: 'NO. 1', value: '40.5 Hz' },
                     { label: 'NO. 2', value: '43.2 Hz' },
@@ -274,7 +274,7 @@ export function BoilerHouseMimic() {
                   title="FURNACE"
                   isLight={isLight}
                   accent="red"
-                  className="absolute left-[18%] top-[40%] z-20 w-[120px] xl:w-[136px]"
+                  className="absolute left-[31%] top-[42%] z-20 w-[116px] xl:w-[130px]"
                   rows={[
                     { label: 'TEMP', value: '1174.3 °C', tone: 'red' },
                     { label: 'BRIGHTNESS', value: '3860.6 lm', tone: 'amber' },
@@ -282,61 +282,27 @@ export function BoilerHouseMimic() {
                   ]}
                 />
 
-                {/* Bottom-Left: FD Fan */}
+                {/* Bottom-Left Blower: FD Fan */}
                 <BoilerCard
                   title="FD FAN"
                   isLight={isLight}
                   accent="cyan"
-                  className="absolute bottom-[2%] left-[1%] z-20 w-[96px] xl:w-[108px]"
+                  className="absolute bottom-[3%] left-[21%] z-20 w-[96px] xl:w-[108px]"
                   rows={[
                     { label: 'AMP', value: '11.6 A' },
                     { label: 'HZ', value: '44.5 Hz' },
                   ]}
                 />
 
-                {/* Bottom-Furnace: FF Fan */}
-                <BoilerCard
-                  title="FF FAN"
-                  isLight={isLight}
-                  accent="cyan"
-                  className="absolute bottom-[2%] left-[18%] z-20 w-[96px] xl:w-[108px]"
-                  rows={[
-                    { label: 'AMP', value: '6.6 A' },
-                    { label: 'HZ', value: '34.3 Hz' },
-                  ]}
-                />
-
-                {/* Lower-Right Furnace: SD Fan */}
-                <BoilerCard
-                  title="SD FAN"
-                  isLight={isLight}
-                  accent="cyan"
-                  className="absolute bottom-[13%] left-[25.5%] z-20 w-[96px] xl:w-[108px]"
-                  rows={[
-                    { label: 'AMP', value: '8.9 A' },
-                    { label: 'HZ', value: '40.6 Hz' },
-                  ]}
-                />
-
-                {/* Cyclone Bottom: Dust Conveyor */}
+                {/* Bottom-Furnace: Ash / Dust Conveyor */}
                 <BoilerCard
                   title="DUST CONVEYOR"
                   isLight={isLight}
                   accent="cyan"
-                  className="absolute bottom-[16%] left-[35%] z-20 w-[96px] xl:w-[108px]"
-                  rows={[{ label: 'AMP', value: '5.6 A' }]}
-                />
-
-                {/* Bottom-Center: IDF Fan */}
-                <BoilerCard
-                  title="IDF FAN"
-                  isLight={isLight}
-                  accent="amber"
-                  className="absolute bottom-[2%] left-[38%] z-20 w-[108px] xl:w-[122px]"
+                  className="absolute bottom-[3%] left-[34%] z-20 w-[98px] xl:w-[110px]"
                   rows={[
-                    { label: 'AMP', value: '110.6 A', tone: 'amber' },
-                    { label: 'HZ', value: '45.8 Hz' },
-                    { label: 'DRAFT', value: '-25 mmH₂O' },
+                    { label: 'AMP', value: '5.6 A' },
+                    { label: 'GRATE', value: '40.6 Hz' },
                   ]}
                 />
 
@@ -345,7 +311,7 @@ export function BoilerHouseMimic() {
                   title="BOILER WATER"
                   isLight={isLight}
                   accent={blowdownOn ? 'green' : 'amber'}
-                  className="absolute bottom-[21%] left-[50%] z-20 w-[106px] xl:w-[120px]"
+                  className="absolute left-[46.5%] top-[66%] z-20 w-[106px] xl:w-[120px]"
                   rows={[
                     { label: 'TDS', value: '1,348 mg/L' },
                     {
@@ -357,75 +323,71 @@ export function BoilerHouseMimic() {
                   ]}
                 />
 
-                {/* Bottom-Right of IDF: Dust Airlock */}
+                {/* Bottom-Center-Right: Feed Water Pumps */}
+                <BoilerCard
+                  title="FEED WATER PUMP"
+                  isLight={isLight}
+                  accent={pump1Run || pump2Run ? 'green' : 'red'}
+                  className="absolute bottom-[3%] left-[54%] z-20 w-[112px] xl:w-[126px]"
+                  rows={[
+                    {
+                      label: 'PUMP 1',
+                      value: pump1Run ? 'RUN (48.2 Hz)' : 'STOP',
+                      tone: pump1Run ? 'green' : 'red',
+                      onClick: () => setPump1Run((v) => !v),
+                    },
+                    {
+                      label: 'PUMP 2',
+                      value: pump2Run ? 'RUN (48.0 Hz)' : 'STOP',
+                      tone: pump2Run ? 'green' : 'red',
+                      onClick: () => setPump2Run((v) => !v),
+                    },
+                  ]}
+                />
+
+                {/* Multi-Cyclone Dust Collector */}
+                <BoilerCard
+                  title="MULTI-CYCLONE"
+                  isLight={isLight}
+                  accent="cyan"
+                  className="absolute left-[66%] top-[40%] z-20 w-[104px] xl:w-[118px]"
+                  rows={[
+                    { label: 'DP', value: '1.4 kPa' },
+                    { label: 'TEMP', value: '185 °C', tone: 'amber' },
+                  ]}
+                />
+
+                {/* Bottom-Cyclone: Dust Airlock */}
                 <BoilerCard
                   title="DUST AIRLOCK"
                   isLight={isLight}
                   accent="cyan"
-                  className="absolute bottom-[3%] left-[58%] z-20 w-[96px] xl:w-[108px]"
-                  rows={[{ label: 'AMP', value: '3.4 A' }]}
-                />
-
-                {/* Feed Water Pump 1 */}
-                <BoilerCard
-                  title="FEED WATER PUMP"
-                  isLight={isLight}
-                  accent={pump1Run ? 'green' : 'red'}
-                  className="absolute left-[57.5%] top-[43%] z-20 w-[108px] xl:w-[122px]"
+                  className="absolute bottom-[3%] left-[67%] z-20 w-[96px] xl:w-[108px]"
                   rows={[
-                    {
-                      label: 'NO. 1',
-                      value: pump1Run ? 'RUN' : 'STOP',
-                      tone: pump1Run ? 'green' : 'red',
-                      onClick: () => setPump1Run((v) => !v),
-                    },
-                    { label: 'HZ', value: pump1Run ? '48.2 Hz' : '0 Hz' },
-                    { label: 'AMP', value: pump1Run ? '24.5 A' : '0 A' },
+                    { label: 'AMP', value: '3.4 A' },
+                    { label: 'STATUS', value: 'RUN', tone: 'green' },
                   ]}
                 />
 
-                {/* Feed Water Pump 2 */}
+                {/* Bottom-Right Blower: IDF Fan */}
                 <BoilerCard
-                  title="FEED WATER PUMP"
-                  isLight={isLight}
-                  accent={pump2Run ? 'green' : 'red'}
-                  className="absolute left-[68.5%] top-[43%] z-20 w-[108px] xl:w-[122px]"
-                  rows={[
-                    {
-                      label: 'NO. 2',
-                      value: pump2Run ? 'RUN' : 'STOP',
-                      tone: pump2Run ? 'green' : 'red',
-                      onClick: () => setPump2Run((v) => !v),
-                    },
-                    { label: 'HZ', value: pump2Run ? '48.0 Hz' : '0 Hz' },
-                    { label: 'AMP', value: pump2Run ? '24.1 A' : '0 A' },
-                  ]}
-                />
-
-                {/* IDF Speed */}
-                <BoilerCard
-                  title="SPEED"
-                  isLight={isLight}
-                  accent="cyan"
-                  className="absolute left-[65%] top-[60%] z-20 w-[94px] xl:w-[106px]"
-                  rows={[{ label: 'RPM', value: '0 RPM' }]}
-                />
-
-                {/* Motor Load Current */}
-                <BoilerCard
-                  title="CURRENT"
-                  isLight={isLight}
-                  accent="cyan"
-                  className="absolute left-[65%] top-[71%] z-20 w-[94px] xl:w-[106px]"
-                  rows={[{ label: 'LOAD', value: '43.3 A' }]}
-                />
-
-                {/* Far Right Smokestack: Flued Gas */}
-                <BoilerCard
-                  title="FLUED GAS"
+                  title="IDF FAN"
                   isLight={isLight}
                   accent="amber"
-                  className="absolute right-[1.5%] top-[42%] z-20 w-[112px] xl:w-[128px]"
+                  className="absolute bottom-[3%] left-[78.5%] z-20 w-[106px] xl:w-[120px]"
+                  rows={[
+                    { label: 'AMP', value: '110.6 A', tone: 'amber' },
+                    { label: 'HZ', value: '45.8 Hz' },
+                    { label: 'DRAFT', value: '-25 mmH₂O' },
+                  ]}
+                />
+
+                {/* Far Right Smokestack: Flue Gas */}
+                <BoilerCard
+                  title="FLUE GAS"
+                  isLight={isLight}
+                  accent="amber"
+                  className="absolute right-[1%] top-[38%] z-20 w-[112px] xl:w-[128px]"
                   rows={[
                     { label: 'TEMP', value: '290 °C', tone: 'amber' },
                     { label: 'O₂', value: '-- %', tone: 'muted' },
