@@ -45,8 +45,13 @@ function LiveClock() {
   )
 }
 
-const STERILIZER_TABS = [
-  { id: 'ai-grading', label: 'AI GRADING - FFB' },
+interface StationTabItem {
+  id: string
+  label: string
+  icon?: typeof Settings
+}
+
+const STERILIZER_TABS: StationTabItem[] = [
   { id: 'overview', label: 'OVERVIEW' },
   { id: 'line-1', label: 'LINE 1' },
   { id: 'line-2', label: 'LINE 2' },
@@ -54,21 +59,17 @@ const STERILIZER_TABS = [
   { id: 'line-4', label: 'LINE 4' },
   { id: 'trend', label: 'TREND' },
   { id: 'bpv', label: 'BPV' },
-] as const
-
-const BOILER_TABS = [
-  { id: 'overview', label: 'OVERVIEW' },
-  { id: 'furnace', label: 'FURNACE STATION' },
-  { id: 'water-tds', label: 'WATER LEVEL & TDS CONTROL' },
-  { id: 'grafik', label: 'GRAFIK' },
-  { id: 'water-treatment', label: 'WATER TREATMENT' },
-] as const
-
-const VIEW_TABS = [
-  { id: 'process', label: 'PROCESS VIEW' },
-  { id: 'maintenance', label: 'MAINTENANCE VIEW' },
   { id: 'settings', label: 'SETTINGS', icon: Settings },
-] as const
+]
+
+const BOILER_TABS: StationTabItem[] = [
+  { id: 'overview', label: 'BOILER MIMIC' },
+  { id: 'furnace', label: 'COMBUSTION & DRAFT' },
+  { id: 'water-tds', label: 'DRUM LEVEL & FEED' },
+  { id: 'grafik', label: 'ANALYTICS' },
+  { id: 'water-treatment', label: 'FEEDWATER PLANT' },
+  { id: 'settings', label: 'PARAMETERS', icon: Settings },
+]
 
 export function Header({ onOpenMobileMenu }: HeaderProps) {
   const navigate = useNavigate()
@@ -81,7 +82,6 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
     location.pathname === '/monitoring' && stationParam === 'boiler-house'
   const stationTabs = isBoilerPage ? BOILER_TABS : isSterilizerPage ? STERILIZER_TABS : null
   const activeProcessTab = searchParams.get('tab') ?? 'overview'
-  const activeViewTab = searchParams.get('view') ?? 'process'
 
   const alarms = useScadaStore((s) => s.alarms)
   const acknowledgeAlarm = useScadaStore((s) => s.acknowledgeAlarm)
@@ -127,61 +127,34 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
       <div className="order-last flex w-full flex-wrap items-center gap-2.5 lg:order-none lg:w-auto lg:flex-1">
 
         {stationTabs ? (
-          <>
-            {/* Primary Process / Station Tabs (Sterilizer or Boiler House) */}
-            <div className="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1">
-              {stationTabs.map((tab) => {
-                const isActive = activeProcessTab === tab.id
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => {
-                      const next = new URLSearchParams(searchParams)
-                      next.set('tab', tab.id)
-                      setSearchParams(next)
-                    }}
-                    className={cn(
-                      'rounded-lg px-3 py-1.5 text-[11px] font-bold tracking-wide transition-all',
-                      isActive
-                        ? 'bg-[#20D6C5] text-[#0B1118] shadow-[0_0_16px_rgba(32,214,197,0.45)]'
-                        : 'text-[#89949E] hover:bg-white/[0.06] hover:text-[#F4F7FA]'
-                    )}
-                  >
-                    {tab.label}
-                  </button>
-                )
-              })}
-            </div>
-
-            {/* Secondary View Mode Tabs (Sterilizer Station only) */}
-            <div className="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1">
-              {VIEW_TABS.map((tab) => {
-                const isActive = activeViewTab === tab.id
-                const Icon = 'icon' in tab ? tab.icon : null
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => {
-                      const next = new URLSearchParams(searchParams)
-                      next.set('view', tab.id)
-                      setSearchParams(next)
-                    }}
-                    className={cn(
-                      'flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-bold tracking-wide transition-all',
-                      isActive
-                        ? 'bg-[#20D6C5] text-[#0B1118] shadow-[0_0_16px_rgba(32,214,197,0.45)]'
-                        : 'text-[#89949E] hover:bg-white/[0.06] hover:text-[#F4F7FA]'
-                    )}
-                  >
-                    {Icon && <Icon className="h-3.5 w-3.5" />}
-                    {tab.label}
-                  </button>
-                )
-              })}
-            </div>
-          </>
+          /* Unified Station Tabs (including SETTINGS) */
+          <div className="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1">
+            {stationTabs.map((tab) => {
+              const isActive = activeProcessTab === tab.id
+              const Icon = tab.icon
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    const next = new URLSearchParams(searchParams)
+                    next.set('tab', tab.id)
+                    next.delete('view')
+                    setSearchParams(next)
+                  }}
+                  className={cn(
+                    'flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-bold tracking-wide transition-all',
+                    isActive
+                      ? 'bg-[#20D6C5] text-[#0B1118] shadow-[0_0_16px_rgba(32,214,197,0.45)]'
+                      : 'text-[#89949E] hover:bg-white/[0.06] hover:text-[#F4F7FA]'
+                  )}
+                >
+                  {Icon && <Icon className="h-3.5 w-3.5" />}
+                  {tab.label}
+                </button>
+              )
+            })}
+          </div>
         ) : (
           <>
             {/* Standard SCADA Header */}

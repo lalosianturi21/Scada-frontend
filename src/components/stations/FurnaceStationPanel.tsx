@@ -146,12 +146,19 @@ export function FurnaceStationPanel() {
                   type="button"
                   onClick={fan.toggle}
                   className={cn(
-                    'rounded-full px-3 py-1 text-[10px] font-bold transition-colors',
-                    fan.running
-                      ? 'bg-[#36D17C]/15 text-[#36D17C] ring-1 ring-[#36D17C]/40'
-                      : 'bg-[#FF653F]/15 text-[#FF653F] ring-1 ring-[#FF653F]/40'
+                    'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-bold transition-colors',
+                    isLight
+                      ? 'border-slate-200 bg-slate-100/80'
+                      : 'border-white/10 bg-white/[0.04]',
+                    fan.running ? 'text-[#36D17C]' : 'text-[#FF653F]'
                   )}
                 >
+                  <span
+                    className={cn(
+                      'h-1.5 w-1.5 rounded-full',
+                      fan.running ? 'bg-[#36D17C]' : 'bg-[#FF653F]'
+                    )}
+                  />
                   {fan.running ? 'RUN' : 'STOP'}
                 </button>
               </div>

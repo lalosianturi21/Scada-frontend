@@ -20,6 +20,7 @@ import {
   MILL_STATIONS,
   type SubMenuItem,
 } from '@/data/millStations'
+import { SamopiLogo } from '@/components/ui/SamopiLogo'
 import { useScadaStore } from '@/store/useScadaStore'
 import { cn } from '@/utils/cn'
 
@@ -159,13 +160,12 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
               </svg>
             </div>
             {expanded && (
-              <motion.span
+              <motion.div
                 initial={{ opacity: 0, x: -6 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="font-display text-sm font-semibold tracking-wider text-[#F4F7FA]"
               >
-                SAMOPI<span className="text-[#20D6C5]">.IO</span>
-              </motion.span>
+                <SamopiLogo compact showSubtitle />
+              </motion.div>
             )}
           </div>
 

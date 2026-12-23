@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Volume2, VolumeX } from 'lucide-react'
-import waterDrumImg from '@/assets/water-level-drum.webp'
+import waterDrumImg from '@/assets/water-level-drum.png'
 import { useScadaStore } from '@/store/useScadaStore'
 import { cn } from '@/utils/cn'
 
@@ -30,7 +30,7 @@ function DrumTag({
   return (
     <div
       className={cn(
-        'relative w-[78px] overflow-hidden rounded-lg border px-1.5 py-1 backdrop-blur-md select-none sm:w-[86px] xl:w-[96px] xl:rounded-xl',
+        'relative w-[82px] overflow-hidden rounded-lg border px-1.5 py-1 backdrop-blur-md select-none sm:w-[90px] xl:w-[100px] xl:rounded-xl',
         isLight
           ? 'border-slate-200/90 bg-white/92 shadow-[0_8px_20px_-6px_rgba(15,23,42,0.12)]'
           : 'border-white/12 bg-[#0E1722]/88 shadow-[0_10px_24px_-6px_rgba(0,0,0,0.6)]',
@@ -41,7 +41,7 @@ function DrumTag({
       <div className="flex items-center justify-between gap-1">
         <span
           className={cn(
-            'truncate text-[5.5px] font-semibold uppercase tracking-wider sm:text-[6px] xl:text-[7px]',
+            'truncate text-[6px] font-semibold uppercase tracking-wider sm:text-[6.5px] xl:text-[7.5px]',
             isLight ? 'text-slate-900' : 'text-[#E2E8F0]'
           )}
         >
@@ -51,7 +51,7 @@ function DrumTag({
       </div>
       <div
         className={cn(
-          'mt-0.5 font-display text-[8.5px] font-bold tabular-nums xl:text-[10px]',
+          'mt-0.5 font-display text-[9px] font-bold tabular-nums xl:text-[10.5px]',
           isLight ? 'text-[#0284C7]' : 'text-[#20D6C5]'
         )}
       >
@@ -117,7 +117,7 @@ export function WaterLevelPanel() {
                 className="absolute left-[34%] top-[4%] z-20"
               />
               <DrumTag
-                label="STEAM PRESSURE"
+                label="STEAM PRESS"
                 value="20.2 Bar"
                 isLight={isLight}
                 accent="cyan"
@@ -219,7 +219,7 @@ export function WaterLevelPanel() {
           <div className={cn('divide-y text-[11px]', isLight ? 'divide-slate-200/70' : 'divide-white/[0.06]')}>
             <div className="flex items-center justify-between py-1.5">
               <span className={isLight ? 'text-slate-600' : 'text-[#B9C4CE]'}>PROCESS VALUE</span>
-              <span className="font-display text-sm font-bold text-[#F4F7FA]">
+              <span className={cn('font-display text-sm font-bold', isLight ? 'text-slate-900' : 'text-[#F4F7FA]')}>
                 53.3 <span className="text-[9.5px] font-normal text-[#7E8C98]">PV</span>
               </span>
             </div>
@@ -299,7 +299,7 @@ export function WaterLevelPanel() {
           <div className={cn('divide-y text-[11px]', isLight ? 'divide-slate-200/70' : 'divide-white/[0.06]')}>
             <div className="flex items-center justify-between py-1.5">
               <span className={isLight ? 'text-slate-600' : 'text-[#B9C4CE]'}>PROCESS VALUE</span>
-              <span className="font-display text-sm font-bold text-[#F4F7FA]">
+              <span className={cn('font-display text-sm font-bold', isLight ? 'text-slate-900' : 'text-[#F4F7FA]')}>
                 30.0 <span className="text-[9.5px] font-normal text-[#7E8C98]">PV</span>
               </span>
             </div>

@@ -11,12 +11,11 @@ export function MonitoringPage() {
   const [searchParams] = useSearchParams()
   const stationId = searchParams.get('station')
   const tabParam = searchParams.get('tab') ?? 'overview'
-  const viewParam = searchParams.get('view') ?? 'process'
 
   const isSterilizer = stationId === 'sterilizer-station'
   const isBoiler = stationId === 'boiler-house'
   const showTelemetryBelow =
-    (!isSterilizer && !isBoiler) || (isSterilizer && tabParam === 'trend' && viewParam !== 'settings')
+    (!isSterilizer && !isBoiler) || (isSterilizer && tabParam === 'trend')
 
   return (
     <motion.div
