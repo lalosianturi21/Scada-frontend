@@ -42,6 +42,7 @@ interface UnitTagAnchors {
 }
 
 interface ProjectedState {
+  uiScale: number
   supplyAnchor: { x: number; y: number }
   units: UnitTagAnchors[]
 }
@@ -119,7 +120,7 @@ function CameraAndProjectionRig({
         id,
         headerCard: projectPoint(vec, ux, 3.16, 0, cam, size.width, size.height),
         topDoor: projectPoint(vec, ux, 2.74, 0.25, cam, size.width, size.height),
-        door: projectPoint(vec, ux + 0.05, 0.74, 0.72, cam, size.width, size.height),
+        door: projectPoint(vec, ux + 0.74, 1.28, 0.52, cam, size.width, size.height),
         exhaust: projectPoint(vec, ux + 0.96, 2.38, 0.1, cam, size.width, size.height),
         inlet1: projectPoint(vec, ux - 0.88, 1.48, 0.15, cam, size.width, size.height),
         inlet2: projectPoint(vec, ux - 0.88, 0.98, 0.15, cam, size.width, size.height),
@@ -136,14 +137,15 @@ function CameraAndProjectionRig({
       size.width,
       size.height
     )
-    onProject({ supplyAnchor, units: nextUnits })
+    const uiScale = Math.max(0.56, Math.min(1, size.width / 1240))
+    onProject({ uiScale, supplyAnchor, units: nextUnits })
   }, [get, onProject, size.height, size.width, unitIds, vec])
 
   useEffect(() => {
     const cam = get().camera
-    const widthZoom = size.width / 10.8
-    const heightZoom = size.height / 4.4
-    cam.zoom = Math.max(64, Math.min(165, Math.min(widthZoom, heightZoom)))
+    const widthZoom = size.width / 11.2
+    const heightZoom = size.height / 4.5
+    cam.zoom = Math.max(48, Math.min(165, Math.min(widthZoom, heightZoom)))
     cam.updateProjectionMatrix()
     syncProjection()
     invalidate()
@@ -245,9 +247,9 @@ export function SterilizerOverview3D({
           : 'border-white/10 bg-[#0B1118]/45'
       )}
     >
-      <div className="w-full min-w-[820px]">
+      <div className="w-full min-w-[640px]">
         {/* Unified 3D Isometric Digital Twin Viewport with Integrated Cards & Pipe TagBadges */}
-        <div className="relative h-[680px] w-full overflow-hidden rounded-xl sm:h-[740px] xl:h-[800px]">
+        <div className="relative h-[460px] w-full overflow-hidden rounded-xl sm:h-[580px] lg:h-[680px] xl:h-[780px]">
           <button
             type="button"
             onClick={handleResetView}
@@ -334,7 +336,7 @@ export function SterilizerOverview3D({
                     style={{
                       left: `${Math.max(10, projected.supplyAnchor.x)}px`,
                       top: `${Math.max(12, projected.supplyAnchor.y)}px`,
-                      transform: 'translate(-50%, -50%)',
+                      transform: `translate(-50%, -50%) scale(${projected.uiScale})`,
                     }}
                   >
                     <PipeTagBadge
@@ -354,9 +356,10 @@ export function SterilizerOverview3D({
 
                 {unitStates.slice(0, 4).map((unit) => {
                   const a = projected?.units.find((item) => item.id === unit.id)
-                  if (!a) return null
+                  if (!a || !projected) return null
                   const isSelected = selectedId === unit.id
                   const info = STATUS_VISUALS[unit.status]
+                  const badgeTransform = `translate(-50%, -50%) scale(${projected.uiScale})`
                   return (
                     <div key={unit.id}>
                       {/* Summary Card anchored above each 3D vessel */}
@@ -370,10 +373,11 @@ export function SterilizerOverview3D({
                         style={{
                           left: `${a.headerCard.x}px`,
                           top: `${Math.max(12, a.headerCard.y)}px`,
-                          transform: 'translate(-50%, -100%)',
+                          transform: `translate(-50%, -100%) scale(${projected.uiScale})`,
+                          transformOrigin: 'bottom center',
                         }}
                         className={cn(
-                          'pointer-events-auto absolute z-20 w-[184px] cursor-pointer overflow-hidden rounded-xl border text-left backdrop-blur-md transition-all xl:w-[206px]',
+                          'pointer-events-auto absolute z-20 w-[192px] cursor-pointer overflow-hidden rounded-xl border text-left backdrop-blur-md transition-all xl:w-[206px]',
                           isLight
                             ? 'border-slate-200/90 bg-white/92 shadow-[0_8px_20px_-6px_rgba(15,23,42,0.10)]'
                             : 'border-white/12 bg-[#0E1722]/88 shadow-[0_10px_24px_-6px_rgba(0,0,0,0.6)]',
@@ -575,7 +579,7 @@ export function SterilizerOverview3D({
                         style={{
                           left: `${a.topDoor.x}px`,
                           top: `${a.topDoor.y}px`,
-                          transform: 'translate(-50%, -50%)',
+                          transform: badgeTransform,
                         }}
                       >
                         <PipeTagBadge
@@ -592,7 +596,7 @@ export function SterilizerOverview3D({
                         style={{
                           left: `${a.door.x}px`,
                           top: `${a.door.y}px`,
-                          transform: 'translate(-50%, -50%)',
+                          transform: badgeTransform,
                         }}
                       >
                         <PipeTagBadge
@@ -608,7 +612,7 @@ export function SterilizerOverview3D({
                         style={{
                           left: `${a.exhaust.x}px`,
                           top: `${a.exhaust.y}px`,
-                          transform: 'translate(-50%, -50%)',
+                          transform: badgeTransform,
                         }}
                       >
                         <PipeTagBadge
@@ -623,7 +627,7 @@ export function SterilizerOverview3D({
                         style={{
                           left: `${a.inlet1.x}px`,
                           top: `${a.inlet1.y}px`,
-                          transform: 'translate(-50%, -50%)',
+                          transform: badgeTransform,
                         }}
                       >
                         <PipeTagBadge
@@ -638,7 +642,7 @@ export function SterilizerOverview3D({
                         style={{
                           left: `${a.inlet2.x}px`,
                           top: `${a.inlet2.y}px`,
-                          transform: 'translate(-50%, -50%)',
+                          transform: badgeTransform,
                         }}
                       >
                         <PipeTagBadge
@@ -652,7 +656,7 @@ export function SterilizerOverview3D({
                         style={{
                           left: `${a.flashing.x}px`,
                           top: `${a.flashing.y}px`,
-                          transform: 'translate(-50%, -50%)',
+                          transform: badgeTransform,
                         }}
                       >
                         <PipeTagBadge
@@ -667,7 +671,7 @@ export function SterilizerOverview3D({
                         style={{
                           left: `${a.condensate.x}px`,
                           top: `${a.condensate.y}px`,
-                          transform: 'translate(-50%, -50%)',
+                          transform: badgeTransform,
                         }}
                       >
                         <PipeTagBadge
