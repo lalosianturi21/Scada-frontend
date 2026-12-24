@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import * as THREE from 'three'
-import { getSharedSterilizerMaterials } from './materials'
+import { buildSmoothPipePath, getSharedSterilizerMaterials } from './materials'
 
 export interface PipeFlangeProps {
   position: [number, number, number]
@@ -43,8 +43,8 @@ export interface IndustrialPipeProps {
 export function IndustrialPipe({
   points,
   radius = 0.068,
-  tubularSegments = 18,
-  radialSegments = 10,
+  tubularSegments,
+  radialSegments = 14,
   startFlange = false,
   endFlange = false,
   flangeRotationStart,
@@ -53,9 +53,9 @@ export function IndustrialPipe({
   const mats = useMemo(() => getSharedSterilizerMaterials(), [])
 
   const geometry = useMemo(() => {
-    const vectors = points.map((p) => new THREE.Vector3(p[0], p[1], p[2]))
-    const curve = new THREE.CatmullRomCurve3(vectors, false, 'catmullrom', 0.18)
-    return new THREE.TubeGeometry(curve, tubularSegments, radius, radialSegments, false)
+    const path = buildSmoothPipePath(points, Math.max(0.14, radius * 2.2))
+    const segs = tubularSegments ?? Math.max(24, points.length * 12)
+    return new THREE.TubeGeometry(path, segs, radius, radialSegments, false)
   }, [points, radius, tubularSegments, radialSegments])
 
   const startPos = points[0]

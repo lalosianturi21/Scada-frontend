@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
+import { buildSmoothPipePath } from './materials'
 
 const textureCache = new Map<string, THREE.CanvasTexture>()
 
@@ -62,11 +63,10 @@ export function FlowStream({
   const matRef = useRef<THREE.MeshBasicMaterial>(null)
 
   const { curve, tubeGeo, streakTex, pulseGeo, dummy, pos, tan, quat } = useMemo(() => {
-    const vectors = points.map((p) => new THREE.Vector3(p[0], p[1], p[2]))
-    const c = new THREE.CatmullRomCurve3(vectors, false, 'catmullrom', 0.18)
+    const c = buildSmoothPipePath(points, Math.max(0.14, radius * 3.2))
     return {
       curve: c,
-      tubeGeo: new THREE.TubeGeometry(c, 20, radius * 1.15, 8, false),
+      tubeGeo: new THREE.TubeGeometry(c, Math.max(24, points.length * 10), radius * 1.15, 10, false),
       streakTex: getFlowStreakTexture(color, repeat),
       pulseGeo: new THREE.CapsuleGeometry(radius * 0.48, radius * 2.6, 3, 6),
       dummy: new THREE.Object3D(),

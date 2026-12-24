@@ -423,8 +423,7 @@ function ProceduralSterilizerVessel({
       <IndustrialPipe
         points={[
           [-0.92, 1.02, 0],
-          [-0.98, 1.0, 0],
-          [-1.0, 0.9, 0],
+          [-1.0, 1.02, 0],
           [-1.0, 0.04, 0],
         ]}
         radius={0.062}
@@ -461,8 +460,7 @@ function ProceduralSterilizerVessel({
       <IndustrialPipe
         points={[
           [0.88, 2.08, 0],
-          [0.97, 2.1, 0],
-          [1.0, 2.2, 0],
+          [1.0, 2.08, 0],
           [1.0, 2.68, 0],
         ]}
         radius={0.062}

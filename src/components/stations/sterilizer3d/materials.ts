@@ -132,3 +132,56 @@ export const SHARED_GEOMETRIES = {
   handwheelSpoke: new THREE.CylinderGeometry(0.009, 0.009, 0.21, 6),
   liftingLug: new THREE.TorusGeometry(0.048, 0.014, 6, 14),
 }
+
+/**
+ * Builds a CAD-style smooth pipe path using straight LineCurve3 segments
+ * joined by QuadraticBezierCurve3 elbows so 90° bends never pinch or dent.
+ */
+export function buildSmoothPipePath(
+  points: [number, number, number][],
+  bendRadius = 0.16
+): THREE.CurvePath<THREE.Vector3> {
+  const path = new THREE.CurvePath<THREE.Vector3>()
+  const vecs = points.map((p) => new THREE.Vector3(p[0], p[1], p[2]))
+
+  if (vecs.length < 2) return path
+  if (vecs.length === 2) {
+    path.add(new THREE.LineCurve3(vecs[0], vecs[1]))
+    return path
+  }
+
+  let cursor = vecs[0].clone()
+
+  for (let i = 1; i < vecs.length - 1; i++) {
+    const prev = vecs[i - 1]
+    const corner = vecs[i]
+    const next = vecs[i + 1]
+
+    const inVec = new THREE.Vector3().subVectors(corner, prev)
+    const outVec = new THREE.Vector3().subVectors(next, corner)
+    const inLen = inVec.length()
+    const outLen = outVec.length()
+
+    if (inLen < 0.001 || outLen < 0.001) continue
+
+    inVec.normalize()
+    outVec.normalize()
+
+    const r = Math.min(bendRadius, inLen * 0.45, outLen * 0.45)
+    const entry = corner.clone().addScaledVector(inVec, -r)
+    const exit = corner.clone().addScaledVector(outVec, r)
+
+    if (cursor.distanceTo(entry) > 0.002) {
+      path.add(new THREE.LineCurve3(cursor.clone(), entry))
+    }
+    path.add(new THREE.QuadraticBezierCurve3(entry, corner.clone(), exit))
+    cursor = exit
+  }
+
+  const last = vecs[vecs.length - 1]
+  if (cursor.distanceTo(last) > 0.002) {
+    path.add(new THREE.LineCurve3(cursor, last))
+  }
+
+  return path
+}
