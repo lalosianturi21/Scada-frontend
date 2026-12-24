@@ -114,19 +114,23 @@ function ProceduralSterilizerVessel({
     const step = Math.min(1, delta * 7)
     if (topDoorPivotRef.current) {
       const targetTop = unit.doorIn === 'OPEN' ? -1.35 : 0
-      topDoorPivotRef.current.rotation.z = THREE.MathUtils.lerp(
-        topDoorPivotRef.current.rotation.z,
-        targetTop,
-        step
-      )
+      if (Math.abs(targetTop - topDoorPivotRef.current.rotation.z) > 0.002) {
+        topDoorPivotRef.current.rotation.z = THREE.MathUtils.lerp(
+          topDoorPivotRef.current.rotation.z,
+          targetTop,
+          step
+        )
+      }
     }
     if (doorPivotRef.current) {
       const targetFront = unit.doorOut === 'OPEN' ? 1.42 : 0
-      doorPivotRef.current.rotation.y = THREE.MathUtils.lerp(
-        doorPivotRef.current.rotation.y,
-        targetFront,
-        step
-      )
+      if (Math.abs(targetFront - doorPivotRef.current.rotation.y) > 0.002) {
+        doorPivotRef.current.rotation.y = THREE.MathUtils.lerp(
+          doorPivotRef.current.rotation.y,
+          targetFront,
+          step
+        )
+      }
     }
   })
 
@@ -141,33 +145,38 @@ function ProceduralSterilizerVessel({
 
   return (
     <group>
-      {/* 1. MAIN VERTICAL CYLINDRICAL VESSEL & DOMED HEADS */}
-      {/* Cylindrical Body Shell */}
-      <mesh position={[0, 1.5, 0]} material={mats.vesselSteel} castShadow receiveShadow>
-        <cylinderGeometry args={[0.6, 0.6, 1.56, 36]} />
-      </mesh>
-
-      {/* Center Welded Seam / Reinforcement Ring */}
-      <mesh position={[0, 1.58, 0]} material={mats.flangeSteel} castShadow>
-        <cylinderGeometry args={[0.608, 0.608, 0.028, 36]} />
-      </mesh>
-
-      {/* Top Bolted Body Flange */}
-      <mesh position={[0, 2.28, 0]} material={mats.flangeSteel} castShadow receiveShadow>
-        <cylinderGeometry args={[0.66, 0.66, 0.052, 36]} />
-      </mesh>
-      <FlangeBoltRing y={2.28} radius={0.632} count={28} />
-
-      {/* Top Domed Head */}
+      {/* 1. MAIN VERTICAL CYLINDRICAL VESSEL & DOMED HEADS (shared geometries) */}
       <mesh
-        position={[0, 2.305, 0]}
-        scale={[1, 0.58, 1]}
+        position={[0, 1.5, 0]}
+        geometry={SHARED_GEOMETRIES.vesselShell}
         material={mats.vesselSteel}
         castShadow
         receiveShadow
-      >
-        <sphereGeometry args={[0.6, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
-      </mesh>
+      />
+      <mesh
+        position={[0, 1.58, 0]}
+        geometry={SHARED_GEOMETRIES.vesselSeam}
+        material={mats.flangeSteel}
+        castShadow
+      />
+
+      <mesh
+        position={[0, 2.28, 0]}
+        geometry={SHARED_GEOMETRIES.vesselFlange}
+        material={mats.flangeSteel}
+        castShadow
+        receiveShadow
+      />
+      <FlangeBoltRing y={2.28} radius={0.632} count={28} />
+
+      <mesh
+        position={[0, 2.305, 0]}
+        scale={[1, 0.58, 1]}
+        geometry={SHARED_GEOMETRIES.topDome}
+        material={mats.vesselSteel}
+        castShadow
+        receiveShadow
+      />
 
       {/* Top Center FFB Loading Hatch (Animated Hinged DOOR IN) */}
       <group position={[0, 2.66, 0]}>
@@ -230,22 +239,24 @@ function ProceduralSterilizerVessel({
         />
       ))}
 
-      {/* Bottom Bolted Body Flange */}
-      <mesh position={[0, 0.72, 0]} material={mats.flangeSteel} castShadow receiveShadow>
-        <cylinderGeometry args={[0.66, 0.66, 0.052, 36]} />
-      </mesh>
+      {/* Bottom Bolted Body Flange & Domed Head */}
+      <mesh
+        position={[0, 0.72, 0]}
+        geometry={SHARED_GEOMETRIES.vesselFlange}
+        material={mats.flangeSteel}
+        castShadow
+        receiveShadow
+      />
       <FlangeBoltRing y={0.72} radius={0.632} count={28} />
 
-      {/* Bottom Domed Head */}
       <mesh
         position={[0, 0.695, 0]}
         scale={[1, 0.52, 1]}
+        geometry={SHARED_GEOMETRIES.bottomDome}
         material={mats.vesselSteel}
         castShadow
         receiveShadow
-      >
-        <sphereGeometry args={[0.6, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
-      </mesh>
+      />
 
       {/* 2. FRONT CIRCULAR ACCESS HATCH / DOOR (Animated Hinged Open/Close) */}
       <group position={[0, 1.24, 0.56]}>
@@ -348,25 +359,28 @@ function ProceduralSterilizerVessel({
         </group>
       </group>
 
-      {/* 4. STRUCTURAL SUPPORT LEGS & BASE FRAME */}
+      {/* 4. STRUCTURAL SUPPORT LEGS & BASE FRAME (shared geometries) */}
       {legCorners.map(([lx, lz], idx) => (
         <group key={idx}>
-          {/* Vertical Square Leg */}
-          <mesh position={[lx, 0.49, lz]} material={mats.structuralSteel} castShadow receiveShadow>
-            <boxGeometry args={[0.082, 0.96, 0.082]} />
-          </mesh>
-          {/* Upper Gusset Bracket */}
           <mesh
-            position={[lx * 0.92, 0.92, lz * 0.92]}
+            position={[lx, 0.49, lz]}
+            geometry={SHARED_GEOMETRIES.legPost}
             material={mats.structuralSteel}
             castShadow
-          >
-            <boxGeometry args={[0.11, 0.16, 0.11]} />
-          </mesh>
-          {/* Bolted Floor Baseplate */}
-          <mesh position={[lx, 0.015, lz]} material={mats.structuralSteel} receiveShadow>
-            <boxGeometry args={[0.18, 0.03, 0.18]} />
-          </mesh>
+            receiveShadow
+          />
+          <mesh
+            position={[lx * 0.92, 0.92, lz * 0.92]}
+            geometry={SHARED_GEOMETRIES.legGusset}
+            material={mats.structuralSteel}
+            castShadow
+          />
+          <mesh
+            position={[lx, 0.015, lz]}
+            geometry={SHARED_GEOMETRIES.legBaseplate}
+            material={mats.structuralSteel}
+            receiveShadow
+          />
         </group>
       ))}
 

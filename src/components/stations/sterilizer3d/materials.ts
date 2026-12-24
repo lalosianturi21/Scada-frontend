@@ -1,31 +1,30 @@
 import * as THREE from 'three'
 
 /**
- * Generates a subtle procedural brushed-steel roughness/bump texture once
- * so vessels and pipes show authentic metallic grain without external assets.
+ * Generates a lightweight 128x128 brushed-steel bump/roughness texture once.
  */
 function createBrushedSteelTexture(): THREE.CanvasTexture | null {
   if (typeof document === 'undefined') return null
   const canvas = document.createElement('canvas')
-  canvas.width = 256
-  canvas.height = 256
+  canvas.width = 128
+  canvas.height = 128
   const ctx = canvas.getContext('2d')
   if (!ctx) return null
 
   ctx.fillStyle = '#808080'
-  ctx.fillRect(0, 0, 256, 256)
+  ctx.fillRect(0, 0, 128, 128)
 
-  for (let y = 0; y < 256; y++) {
-    const shade = 114 + Math.floor(Math.random() * 28)
+  for (let y = 0; y < 128; y++) {
+    const shade = 116 + Math.floor(Math.random() * 24)
     ctx.fillStyle = `rgb(${shade},${shade},${shade})`
-    ctx.fillRect(0, y, 256, 1)
+    ctx.fillRect(0, y, 128, 1)
   }
 
-  for (let i = 0; i < 420; i++) {
-    const x = Math.random() * 256
-    const y = Math.random() * 256
-    const w = 12 + Math.random() * 48
-    const alpha = 0.04 + Math.random() * 0.08
+  for (let i = 0; i < 180; i++) {
+    const x = Math.random() * 128
+    const y = Math.random() * 128
+    const w = 8 + Math.random() * 32
+    const alpha = 0.05 + Math.random() * 0.07
     ctx.fillStyle = Math.random() > 0.5 ? `rgba(255,255,255,${alpha})` : `rgba(0,0,0,${alpha})`
     ctx.fillRect(x, y, w, 1)
   }
@@ -38,7 +37,7 @@ function createBrushedSteelTexture(): THREE.CanvasTexture | null {
 }
 
 export interface SharedSterilizerMaterials {
-  vesselSteel: THREE.MeshPhysicalMaterial
+  vesselSteel: THREE.MeshStandardMaterial
   pipeSteel: THREE.MeshStandardMaterial
   flangeSteel: THREE.MeshStandardMaterial
   boltSteel: THREE.MeshStandardMaterial
@@ -46,7 +45,7 @@ export interface SharedSterilizerMaterials {
   valveBlue: THREE.MeshStandardMaterial
   gaugeFace: THREE.MeshStandardMaterial
   gaugeNeedle: THREE.MeshStandardMaterial
-  platformConcrete: THREE.MeshStandardMaterial
+  chamberInterior: THREE.MeshStandardMaterial
   platformTrim: THREE.MeshStandardMaterial
 }
 
@@ -58,22 +57,18 @@ export function getSharedSterilizerMaterials(): SharedSterilizerMaterials {
   const brushedTex = createBrushedSteelTexture()
 
   cachedMaterials = {
-    vesselSteel: new THREE.MeshPhysicalMaterial({
-      color: '#BFC6CE',
-      metalness: 0.78,
-      roughness: 0.34,
-      clearcoat: 0.12,
-      clearcoatRoughness: 0.45,
+    vesselSteel: new THREE.MeshStandardMaterial({
+      color: '#C2C9D1',
+      metalness: 0.8,
+      roughness: 0.32,
       bumpMap: brushedTex,
-      bumpScale: 0.003,
+      bumpScale: 0.0025,
       roughnessMap: brushedTex,
     }),
     pipeSteel: new THREE.MeshStandardMaterial({
       color: '#B4BCC4',
       metalness: 0.82,
       roughness: 0.28,
-      bumpMap: brushedTex,
-      bumpScale: 0.002,
     }),
     flangeSteel: new THREE.MeshStandardMaterial({
       color: '#8E97A0',
@@ -105,10 +100,10 @@ export function getSharedSterilizerMaterials(): SharedSterilizerMaterials {
       metalness: 0.2,
       roughness: 0.45,
     }),
-    platformConcrete: new THREE.MeshStandardMaterial({
-      color: '#1A222C',
-      metalness: 0.12,
-      roughness: 0.88,
+    chamberInterior: new THREE.MeshStandardMaterial({
+      color: '#0B1016',
+      roughness: 0.92,
+      metalness: 0.2,
     }),
     platformTrim: new THREE.MeshStandardMaterial({
       color: '#2C3642',
@@ -120,12 +115,20 @@ export function getSharedSterilizerMaterials(): SharedSterilizerMaterials {
   return cachedMaterials
 }
 
-// Shared primitive geometries for instanced bolts and repeated details
+// Shared reusable geometries across all 4 sterilizer units to minimize GPU memory & draw overhead
 export const SHARED_GEOMETRIES = {
+  vesselShell: new THREE.CylinderGeometry(0.6, 0.6, 1.56, 24),
+  vesselSeam: new THREE.CylinderGeometry(0.608, 0.608, 0.028, 24),
+  vesselFlange: new THREE.CylinderGeometry(0.66, 0.66, 0.052, 24),
+  topDome: new THREE.SphereGeometry(0.6, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+  bottomDome: new THREE.SphereGeometry(0.6, 22, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+  legPost: new THREE.BoxGeometry(0.082, 0.96, 0.082),
+  legGusset: new THREE.BoxGeometry(0.11, 0.16, 0.11),
+  legBaseplate: new THREE.BoxGeometry(0.18, 0.03, 0.18),
   hexBolt: new THREE.CylinderGeometry(0.017, 0.017, 0.042, 6),
   lugClamp: new THREE.BoxGeometry(0.045, 0.045, 0.055),
-  handwheelRim: new THREE.TorusGeometry(0.115, 0.016, 10, 24),
-  handwheelHub: new THREE.CylinderGeometry(0.026, 0.026, 0.032, 14),
-  handwheelSpoke: new THREE.CylinderGeometry(0.009, 0.009, 0.21, 8),
-  liftingLug: new THREE.TorusGeometry(0.048, 0.014, 8, 18),
+  handwheelRim: new THREE.TorusGeometry(0.115, 0.016, 8, 18),
+  handwheelHub: new THREE.CylinderGeometry(0.026, 0.026, 0.032, 10),
+  handwheelSpoke: new THREE.CylinderGeometry(0.009, 0.009, 0.21, 6),
+  liftingLug: new THREE.TorusGeometry(0.048, 0.014, 6, 14),
 }

@@ -43,8 +43,8 @@ export interface IndustrialPipeProps {
 export function IndustrialPipe({
   points,
   radius = 0.068,
-  tubularSegments = 28,
-  radialSegments = 14,
+  tubularSegments = 18,
+  radialSegments = 10,
   startFlange = false,
   endFlange = false,
   flangeRotationStart,

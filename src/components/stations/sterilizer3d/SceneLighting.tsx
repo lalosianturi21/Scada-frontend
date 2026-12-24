@@ -19,7 +19,7 @@ export function SceneLighting({ isLight = false }: SceneLightingProps) {
         intensity={isLight ? 1.65 : 1.85}
         color="#FFFDF8"
         castShadow
-        shadow-mapSize={[1024, 1024]}
+        shadow-mapSize={[512, 512]}
         shadow-camera-near={1}
         shadow-camera-far={30}
         shadow-camera-left={-7}
@@ -41,7 +41,7 @@ export function SceneLighting({ isLight = false }: SceneLightingProps) {
 
       {/* Procedural Studio/Industrial Environment Reflections (wrapped in Suspense so it never blocks scene) */}
       <Suspense fallback={null}>
-        <Environment resolution={128} frames={1}>
+        <Environment resolution={64} frames={1}>
           <group rotation={[-Math.PI / 4, 0, 0]}>
             <Lightformer
               form="rect"
