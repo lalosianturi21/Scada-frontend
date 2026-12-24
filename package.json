@@ -10,7 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/three": "^0.188.0",
     "clsx": "^2.1.1",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.94.0",
@@ -20,6 +23,7 @@
     "recharts": "^3.11.3",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
+    "three": "^0.188.0",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
