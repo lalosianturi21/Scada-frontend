@@ -10,7 +10,7 @@ import {
 } from 'react'
 import { OrbitControls } from '@react-three/drei'
 import { Canvas, useThree } from '@react-three/fiber'
-import { AlertTriangle, RotateCcw } from 'lucide-react'
+import { AlertTriangle } from 'lucide-react'
 import * as THREE from 'three'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import { cn } from '@/utils/cn'
@@ -21,6 +21,7 @@ import { IndustrialValve } from './IndustrialValve'
 import { getSharedSterilizerMaterials } from './materials'
 import { SceneLighting } from './SceneLighting'
 import { PipeTagBadge } from './SterilizerStatusOverlay'
+import { ViewportControlBar } from './ViewportControls'
 
 const DEFAULT_CAMERA_POS: [number, number, number] = [2.2, 2.3, 7.6]
 const DEFAULT_TARGET: [number, number, number] = [0.05, 1.32, 0]
@@ -76,10 +77,12 @@ function projectPoint(
 function BpvCameraRig({
   controlsRef,
   resetSignal,
+  orbitEnabled,
   onProject,
 }: {
   controlsRef: React.RefObject<OrbitControlsImpl | null>
   resetSignal: number
+  orbitEnabled: boolean
   onProject: (anchors: BpvAnchors) => void
 }) {
   const { size, invalidate, get } = useThree()
@@ -124,6 +127,7 @@ function BpvCameraRig({
   return (
     <OrbitControls
       ref={controlsRef}
+      enabled={orbitEnabled}
       target={DEFAULT_TARGET}
       enableDamping
       dampingFactor={0.08}
@@ -370,6 +374,9 @@ export function BpvVessel3D({
   onToggleSurplus,
 }: BpvVessel3DProps) {
   const [resetSignal, setResetSignal] = useState(0)
+  const [orbitEnabled, setOrbitEnabled] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  )
   const [anchors, setAnchors] = useState<BpvAnchors | null>(null)
   const controlsRef = useRef<OrbitControlsImpl | null>(null)
 
@@ -381,20 +388,12 @@ export function BpvVessel3D({
       )}
     >
       <div className="relative h-[520px] w-full min-w-[640px] overflow-hidden rounded-xl sm:h-[600px] lg:h-[660px] xl:h-[720px]">
-        <button
-          type="button"
-          onClick={() => setResetSignal((n) => n + 1)}
-          className={cn(
-            'absolute right-2.5 top-2.5 z-30 inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-semibold backdrop-blur-md transition-colors',
-            isLight
-              ? 'border-slate-200 bg-white/85 text-slate-700 hover:bg-white'
-              : 'border-white/15 bg-[#0E1722]/80 text-[#B9C4CE] hover:border-white/30'
-          )}
-          title="Reset 3D camera"
-        >
-          <RotateCcw className="h-3 w-3" />
-          Reset View
-        </button>
+        <ViewportControlBar
+          orbitEnabled={orbitEnabled}
+          onToggleOrbit={() => setOrbitEnabled((v) => !v)}
+          onResetView={() => setResetSignal((n) => n + 1)}
+          isLight={isLight}
+        />
 
         <BpvErrorBoundary
           fallback={
@@ -413,6 +412,10 @@ export function BpvVessel3D({
             shadows={{ type: THREE.PCFShadowMap }}
             camera={{ position: DEFAULT_CAMERA_POS, zoom: 110, near: 0.1, far: 60 }}
             gl={{ antialias: true, powerPreference: 'high-performance' }}
+            style={{
+              touchAction: orbitEnabled ? 'none' : 'pan-x pan-y',
+              pointerEvents: orbitEnabled ? 'auto' : 'none',
+            }}
             onCreated={({ invalidate }) => requestAnimationFrame(() => invalidate())}
           >
             <color attach="background" args={[isLight ? '#E2E8F0' : '#0B121A']} />
@@ -420,6 +423,7 @@ export function BpvVessel3D({
             <BpvCameraRig
               controlsRef={controlsRef}
               resetSignal={resetSignal}
+              orbitEnabled={orbitEnabled}
               onProject={setAnchors}
             />
 

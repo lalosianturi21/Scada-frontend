@@ -10,12 +10,13 @@ import {
 } from 'react'
 import { OrbitControls } from '@react-three/drei'
 import { Canvas, useThree } from '@react-three/fiber'
-import { AlertTriangle, RotateCcw } from 'lucide-react'
+import { AlertTriangle } from 'lucide-react'
 import * as THREE from 'three'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import { EquipmentPlatform } from '@/components/stations/sterilizer3d/EquipmentPlatform'
 import { SceneLighting } from '@/components/stations/sterilizer3d/SceneLighting'
 import { PipeTagBadge } from '@/components/stations/sterilizer3d/SterilizerStatusOverlay'
+import { ViewportControlBar } from '@/components/stations/sterilizer3d/ViewportControls'
 import { cn } from '@/utils/cn'
 import { ThreshingMachineMesh, type ThreshingMachineState } from './ThreshingMachineMesh'
 
@@ -75,10 +76,12 @@ function projectPoint(
 function ThreshingCameraRig({
   controlsRef,
   resetSignal,
+  orbitEnabled,
   onProject,
 }: {
   controlsRef: React.RefObject<OrbitControlsImpl | null>
   resetSignal: number
+  orbitEnabled: boolean
   onProject: (anchors: ThreshingAnchors) => void
 }) {
   const { size, invalidate, get } = useThree()
@@ -125,6 +128,7 @@ function ThreshingCameraRig({
   return (
     <OrbitControls
       ref={controlsRef}
+      enabled={orbitEnabled}
       target={DEFAULT_TARGET}
       enableDamping
       dampingFactor={0.08}
@@ -231,6 +235,9 @@ export function ThreshingOverview3D({ isLight = false }: { isLight?: boolean }) 
     efbConvRun: true,
   })
   const [resetSignal, setResetSignal] = useState(0)
+  const [orbitEnabled, setOrbitEnabled] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  )
   const [anchors, setAnchors] = useState<ThreshingAnchors | null>(null)
   const controlsRef = useRef<OrbitControlsImpl | null>(null)
 
@@ -246,20 +253,12 @@ export function ThreshingOverview3D({ isLight = false }: { isLight?: boolean }) 
       )}
     >
       <div className="relative h-[500px] w-full min-w-[640px] overflow-hidden rounded-xl sm:h-[600px] lg:h-[680px] xl:h-[740px]">
-        <button
-          type="button"
-          onClick={() => setResetSignal((n) => n + 1)}
-          className={cn(
-            'absolute right-2.5 top-2.5 z-30 inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-semibold backdrop-blur-md transition-colors',
-            isLight
-              ? 'border-slate-200 bg-white/85 text-slate-700 hover:bg-white'
-              : 'border-white/15 bg-[#0E1722]/80 text-[#B9C4CE] hover:border-white/30'
-          )}
-          title="Reset 3D camera"
-        >
-          <RotateCcw className="h-3 w-3" />
-          Reset View
-        </button>
+        <ViewportControlBar
+          orbitEnabled={orbitEnabled}
+          onToggleOrbit={() => setOrbitEnabled((v) => !v)}
+          onResetView={() => setResetSignal((n) => n + 1)}
+          isLight={isLight}
+        />
 
         <ThreshingErrorBoundary
           fallback={
@@ -278,6 +277,10 @@ export function ThreshingOverview3D({ isLight = false }: { isLight?: boolean }) 
             shadows={{ type: THREE.PCFShadowMap }}
             camera={{ position: DEFAULT_CAMERA_POS, zoom: 96, near: 0.1, far: 80 }}
             gl={{ antialias: true, powerPreference: 'high-performance' }}
+            style={{
+              touchAction: orbitEnabled ? 'none' : 'pan-x pan-y',
+              pointerEvents: orbitEnabled ? 'auto' : 'none',
+            }}
             onCreated={({ invalidate }) => requestAnimationFrame(() => invalidate())}
           >
             <color attach="background" args={[isLight ? '#E2E8F0' : '#0B121A']} />
@@ -285,6 +288,7 @@ export function ThreshingOverview3D({ isLight = false }: { isLight?: boolean }) 
             <ThreshingCameraRig
               controlsRef={controlsRef}
               resetSignal={resetSignal}
+              orbitEnabled={orbitEnabled}
               onProject={setAnchors}
             />
 
