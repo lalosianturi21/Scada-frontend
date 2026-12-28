@@ -4,6 +4,7 @@ import { TelemetryCharts } from '@/components/charts/TelemetryCharts'
 import { SensorCard } from '@/components/sensors/SensorCard'
 import { BoilerHouseMimic } from '@/components/stations/BoilerHouseMimic'
 import { EfbStationMimic } from '@/components/stations/EfbStationMimic'
+import { PressStationMimic } from '@/components/stations/PressStationMimic'
 import { SterilizerStationMimic } from '@/components/stations/SterilizerStationMimic'
 import { ThreshingStationMimic } from '@/components/stations/ThreshingStationMimic'
 import { useScadaStore } from '@/store/useScadaStore'
@@ -17,9 +18,11 @@ export function MonitoringPage() {
   const isSterilizer = stationId === 'sterilizer-station'
   const isThreshing = stationId === 'threshing-station'
   const isEfb = stationId === 'efb-plant'
+  const isPress = stationId === 'press-station'
   const isBoiler = stationId === 'boiler-house'
   const showTelemetryBelow =
-    (!isSterilizer && !isThreshing && !isEfb && !isBoiler) || (isSterilizer && tabParam === 'trend')
+    (!isSterilizer && !isThreshing && !isEfb && !isPress && !isBoiler) ||
+    (isSterilizer && tabParam === 'trend')
 
   return (
     <motion.div
@@ -31,6 +34,7 @@ export function MonitoringPage() {
       {isSterilizer && <SterilizerStationMimic />}
       {isThreshing && <ThreshingStationMimic />}
       {isEfb && <EfbStationMimic />}
+      {isPress && <PressStationMimic />}
       {isBoiler && <BoilerHouseMimic />}
 
       {showTelemetryBelow && (

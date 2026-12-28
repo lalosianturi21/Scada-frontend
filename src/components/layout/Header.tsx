@@ -51,6 +51,15 @@ interface StationTabItem {
   icon?: typeof Settings
 }
 
+const PRESS_TABS: StationTabItem[] = [
+  { id: 'overview', label: 'OVERVIEW' },
+  { id: 'line-1', label: 'LINE 1' },
+  { id: 'line-2', label: 'LINE 2' },
+  { id: 'line-3', label: 'LINE 3' },
+  { id: 'line-4', label: 'LINE 4' },
+  { id: 'trend', label: 'TREND' },
+]
+
 const EFB_TABS: StationTabItem[] = [
   { id: 'overview', label: 'OVERVIEW' },
   { id: 'line-1', label: 'LINE 1' },
@@ -89,6 +98,8 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
     location.pathname === '/monitoring' && stationParam === 'sterilizer-station'
   const isEfbPage =
     location.pathname === '/monitoring' && stationParam === 'efb-plant'
+  const isPressPage =
+    location.pathname === '/monitoring' && stationParam === 'press-station'
   const isBoilerPage =
     location.pathname === '/monitoring' && stationParam === 'boiler-house'
   const stationTabs = isBoilerPage
@@ -97,7 +108,9 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
       ? STERILIZER_TABS
       : isEfbPage
         ? EFB_TABS
-        : null
+        : isPressPage
+          ? PRESS_TABS
+          : null
   const activeProcessTab = searchParams.get('tab') ?? 'overview'
 
   const alarms = useScadaStore((s) => s.alarms)
