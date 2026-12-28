@@ -3,7 +3,9 @@ import { useSearchParams } from 'react-router-dom'
 import { TelemetryCharts } from '@/components/charts/TelemetryCharts'
 import { SensorCard } from '@/components/sensors/SensorCard'
 import { BoilerHouseMimic } from '@/components/stations/BoilerHouseMimic'
+import { EfbStationMimic } from '@/components/stations/EfbStationMimic'
 import { SterilizerStationMimic } from '@/components/stations/SterilizerStationMimic'
+import { ThreshingStationMimic } from '@/components/stations/ThreshingStationMimic'
 import { useScadaStore } from '@/store/useScadaStore'
 
 export function MonitoringPage() {
@@ -13,9 +15,11 @@ export function MonitoringPage() {
   const tabParam = searchParams.get('tab') ?? 'overview'
 
   const isSterilizer = stationId === 'sterilizer-station'
+  const isThreshing = stationId === 'threshing-station'
+  const isEfb = stationId === 'efb-plant'
   const isBoiler = stationId === 'boiler-house'
   const showTelemetryBelow =
-    (!isSterilizer && !isBoiler) || (isSterilizer && tabParam === 'trend')
+    (!isSterilizer && !isThreshing && !isEfb && !isBoiler) || (isSterilizer && tabParam === 'trend')
 
   return (
     <motion.div
@@ -25,6 +29,8 @@ export function MonitoringPage() {
       className="flex flex-col gap-5"
     >
       {isSterilizer && <SterilizerStationMimic />}
+      {isThreshing && <ThreshingStationMimic />}
+      {isEfb && <EfbStationMimic />}
       {isBoiler && <BoilerHouseMimic />}
 
       {showTelemetryBelow && (
