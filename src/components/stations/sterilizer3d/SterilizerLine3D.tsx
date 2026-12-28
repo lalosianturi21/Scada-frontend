@@ -10,7 +10,7 @@ import {
 } from 'react'
 import { OrbitControls } from '@react-three/drei'
 import { Canvas, useThree } from '@react-three/fiber'
-import { AlertTriangle } from 'lucide-react'
+import { AlertTriangle, RotateCcw } from 'lucide-react'
 import * as THREE from 'three'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import { cn } from '@/utils/cn'
@@ -19,7 +19,6 @@ import { SceneLighting } from './SceneLighting'
 import { PipeTagBadge } from './SterilizerStatusOverlay'
 import { SterilizerUnit } from './SterilizerUnit'
 import type { Sterilizer3DUnitData } from './types'
-import { ViewportControlBar } from './ViewportControls'
 
 const DEFAULT_CAMERA_POS: [number, number, number] = [2.6, 2.4, 5.8]
 const DESKTOP_TARGET: [number, number, number] = [1.05, 1.42, 0]
@@ -78,12 +77,10 @@ function projectPoint(
 function SingleLineCameraRig({
   controlsRef,
   resetSignal,
-  orbitEnabled,
   onProject,
 }: {
   controlsRef: React.RefObject<OrbitControlsImpl | null>
   resetSignal: number
-  orbitEnabled: boolean
   onProject: (anchors: LineAnchors) => void
 }) {
   const { size, invalidate, get } = useThree()
@@ -137,7 +134,6 @@ function SingleLineCameraRig({
   return (
     <OrbitControls
       ref={controlsRef}
-      enabled={orbitEnabled}
       target={DESKTOP_TARGET}
       enableDamping
       dampingFactor={0.08}
@@ -170,9 +166,6 @@ export function SterilizerLine3D({
   rightOverlay,
 }: SterilizerLine3DProps) {
   const [resetSignal, setResetSignal] = useState(0)
-  const [orbitEnabled, setOrbitEnabled] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
-  )
   const [anchors, setAnchors] = useState<LineAnchors | null>(null)
   const controlsRef = useRef<OrbitControlsImpl | null>(null)
 
@@ -193,12 +186,20 @@ export function SterilizerLine3D({
   return (
     <div className="flex flex-col gap-3">
       <div className="relative h-[480px] w-full overflow-hidden rounded-xl sm:h-[560px] lg:h-[640px] xl:h-[680px]">
-        <ViewportControlBar
-          orbitEnabled={orbitEnabled}
-          onToggleOrbit={() => setOrbitEnabled((v) => !v)}
-          onResetView={() => setResetSignal((n) => n + 1)}
-          isLight={isLight}
-        />
+        <button
+          type="button"
+          onClick={() => setResetSignal((n) => n + 1)}
+          className={cn(
+            'absolute right-2.5 top-2.5 z-30 inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-semibold backdrop-blur-md transition-colors',
+            isLight
+              ? 'border-slate-200 bg-white/85 text-slate-700 hover:bg-white'
+              : 'border-white/15 bg-[#0E1722]/80 text-[#B9C4CE] hover:border-white/30'
+          )}
+          title="Reset 3D camera"
+        >
+          <RotateCcw className="h-3 w-3" />
+          Reset View
+        </button>
 
         <LineErrorBoundary
           fallback={
@@ -217,10 +218,6 @@ export function SterilizerLine3D({
             shadows={{ type: THREE.PCFShadowMap }}
             camera={{ position: DEFAULT_CAMERA_POS, zoom: 130, near: 0.1, far: 60 }}
             gl={{ antialias: true, powerPreference: 'high-performance' }}
-            style={{
-              touchAction: orbitEnabled ? 'none' : 'pan-x pan-y',
-              pointerEvents: orbitEnabled ? 'auto' : 'none',
-            }}
             onCreated={({ invalidate }) => requestAnimationFrame(() => invalidate())}
           >
             <color attach="background" args={[isLight ? '#E2E8F0' : '#0B121A']} />
@@ -228,7 +225,6 @@ export function SterilizerLine3D({
             <SingleLineCameraRig
               controlsRef={controlsRef}
               resetSignal={resetSignal}
-              orbitEnabled={orbitEnabled}
               onProject={setAnchors}
             />
 
